@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bajo Quinto Studio — Acordes, Tablaturas y Afinador de Bajo Quinto</title>
+  <meta name="description" content="Bajo Quinto Studio: diagramas de acordes (pisadas), editor de tablaturas y afinador gratis para bajo quinto de 5 órdenes y 19 trastes. Funciona en tu celular, sin instalar nada." />
+  <meta name="keywords" content="bajo quinto, acordes bajo quinto, pisadas bajo quinto, tablaturas bajo quinto, afinador bajo quinto, regional mexicano, diagramas de acordes" />
+  <meta name="author" content="Gael Moreno" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://gaelturquia0-design.github.io/bajoquinto-studio/" />
+
+  <meta name="theme-color" content="#0f0b08" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Bajo Quinto" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="Bajo Quinto Studio" />
+  <meta property="og:title" content="Bajo Quinto Studio — Acordes, Tablaturas y Afinador" />
+  <meta property="og:description" content="Diagramas de acordes (pisadas), editor de tablaturas y afinador para bajo quinto. Gratis y sin instalar nada." />
+  <meta property="og:url" content="https://gaelturquia0-design.github.io/bajoquinto-studio/" />
+  <meta property="og:image" content="https://gaelturquia0-design.github.io/bajoquinto-studio/icons/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Bajo Quinto Studio — Acordes, Tablaturas y Afinador" />
+  <meta name="twitter:description" content="Diagramas de acordes (pisadas), editor de tablaturas y afinador para bajo quinto." />
+  <meta name="twitter:image" content="https://gaelturquia0-design.github.io/bajoquinto-studio/icons/icon-512.png" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <!-- Tailwind compilado (offline) + fuentes locales: ver styles.css -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bajo Quinto Studio",
+    "alternateName": "Bajo Quinto Studio by Gael Moreno",
+    "url": "https://gaelturquia0-design.github.io/bajoquinto-studio/",
+    "description": "Diagramas de acordes (pisadas), editor de tablaturas y afinador para bajo quinto de 5 órdenes y 19 trastes.",
+    "applicationCategory": "MusicApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "es",
+    "author": { "@type": "Person", "name": "Gael Moreno" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast / Message Box (sin alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div id="toastInner" class="bg-wood-800 border border-amber-500/50 text-amber-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium">
+      <span id="toastIcon">✓</span>
+      <span id="toastMsg">Listo</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-wood-700/80 bg-wood-950/80 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-900/40 shrink-0">
+          <!-- Inline SVG Bajo Quinto Icon -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-wood-950" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 19L19 5M14 5h5v5M7 12c-2.5 2.5-3 6-1 8s5.5 1.5 8-1" />
+            <line x1="9" y1="15" x2="15" y2="9" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-amber-50 leading-tight">
+            Bajo Quinto <span class="text-amber-400">Studio</span>
+            <span class="text-xs font-semibold text-stone-400 ml-1">by Gael Moreno</span>
+          </h1>
+          <p class="text-xs text-stone-400">
+            5 órdenes · 19 trastes · Afinación: <span class="font-mono text-amber-300/90">1ª Fa · 2ª Do · 3ª Sol · 4ª Re · 5ª La</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Navegación de Pestañas -->
+      <nav class="flex flex-wrap bg-wood-900 p-1 rounded-xl border border-wood-700 self-start sm:self-auto w-full sm:w-auto gap-1">
+        <button id="tabBtnChords" onclick="switchTab('chords')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-wood-950 shadow">
+          Diagramas de Acordes
+        </button>
+        <button id="tabBtnCustom" onclick="switchTab('custom')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-stone-300 hover:text-amber-200">
+          Personalizado a Mano
+        </button>
+        <button id="tabBtnTabs" onclick="switchTab('tabs')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-stone-300 hover:text-amber-200">
+          Editor de Tablaturas
+        </button>
+        <button id="tabBtnTuner" onclick="switchTab('tuner')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-stone-300 hover:text-amber-200">
+          Afinador
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- ===================================================== -->
+    <!-- PESTAÑA 1: GENERADOR DE DIAGRAMAS DE ACORDES          -->
+    <!-- ===================================================== -->
+    <section id="sectionChords" class="space-y-6 fade-in">
+
+      <!-- Panel de Controles -->
+      <div class="bg-wood-900/90 border border-wood-700/80 rounded-2xl p-4 sm:p-6 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+
+          <!-- Selector de Raíz -->
+          <div class="lg:col-span-4 space-y-2">
+            <label for="rootSelect" class="block text-xs font-semibold uppercase tracking-wider text-amber-400/90">
+              Nota Raíz (1ª cuerda = r)
+            </label>
+            <select id="rootSelect" onchange="updateChordView()" class="w-full bg-wood-950 border border-wood-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 rounded-xl px-4 py-3 text-sm font-semibold text-amber-50 outline-none transition">
+              <!-- Se llena dinámicamente con JS -->
+            </select>
+          </div>
+
+          <!-- Selector de Tipo de Acorde -->
+          <div class="lg:col-span-5 space-y-2">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-amber-400/90">
+              Forma / Tipo de Acorde
+            </span>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5" id="chordTypeButtons">
+              <button data-type="major" onclick="setChordType('major')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-amber-500 text-wood-950 border-amber-400 shadow">Mayor</button>
+              <button data-type="minor" onclick="setChordType('minor')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Menor</button>
+              <button data-type="m7" onclick="setChordType('m7')" title="Menor 7 en 3 cuerdas (ej. Do m7: 5·3·5)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Menor 7</button>
+              <button data-type="m7_4" onclick="setChordType('m7_4')" title="Menor 7 en 4 cuerdas zona Fa–La (ej. Fa m7: 3·5·3·3)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Menor 7 Alt</button>
+              <button data-type="5" onclick="setChordType('5')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">5</button>
+              <button data-type="7" onclick="setChordType('7')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">7</button>
+              <button data-type="maj7" onclick="setChordType('maj7')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Maj7</button>
+              <button data-type="major4" onclick="setChordType('major4')" title="Pisada con 4ª cuerda (ej. Fa: 4·5·5·3)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Mayor Alt</button>
+              <button data-type="movil202" onclick="setChordType('movil202')" title="Pisada 3 cuerdas (ej. Si: 3·1·3)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">2·0·2</button>
+            </div>
+          </div>
+
+          <!-- Acciones rápidas -->
+          <div class="lg:col-span-3 flex gap-2">
+            <button onclick="saveCurrentToProgression()" class="flex-1 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-wood-950 font-bold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-lg shadow-amber-900/30 transition active:scale-[0.98]">
+              + Guardar en progresión
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de vista + Ejemplo Me Vale V -->
+        <div class="mt-5 pt-4 border-t border-wood-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-stone-400 mr-1">Vista:</span>
+            <button id="viewModeBoth" onclick="setViewMode('both')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-wood-700 text-amber-200 border-amber-500/50">
+              Baja y Alta
+            </button>
+            <button id="viewModeLow" onclick="setViewMode('low')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-wood-950 text-stone-400 border-wood-700 hover:text-stone-200">
+              Solo Baja
+            </button>
+            <button id="viewModeHigh" onclick="setViewMode('high')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-wood-950 text-stone-400 border-wood-700 hover:text-stone-200">
+              Solo Alta
+            </button>
+            <label class="inline-flex items-center gap-2 ml-2 text-xs text-stone-300 cursor-pointer select-none">
+              <input id="showPowerAlt" type="checkbox" checked onchange="updateChordView()" class="rounded border-wood-600 bg-wood-950 text-amber-500 focus:ring-amber-500" />
+              Mostrar alternativa Forma 5
+            </label>
+          </div>
+
+          <button onclick="loadMeValeV()" class="inline-flex items-center justify-center gap-2 text-xs font-semibold px-3.5 py-2 rounded-xl bg-wood-800 hover:bg-wood-700 border border-amber-500/30 text-amber-300 transition">
+            <span>♪</span> Cargar ejemplo: "Me Vale V" (Tito Double P)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjeta Principal de Resumen -->
+      <div id="chordSummaryCard" class="bg-wood-850 border border-wood-700 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Generado por JS -->
+      </div>
+
+      <!-- Contenedor de Diagramas (SVG 5x5 con orientación exacta) -->
+      <div id="diagramsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Tarjetas de diagramas generadas por JS -->
+      </div>
+
+      <!-- Sección de Alternativa Forma 5 -->
+      <div id="powerAltSection" class="space-y-4">
+        <!-- Generado por JS -->
+      </div>
+
+      <!-- Reglas / Recordatorio de Orientación -->
+      <div class="bg-wood-900/60 border border-wood-700/60 rounded-2xl p-4 text-xs text-stone-400 flex flex-wrap gap-x-6 gap-y-2 items-center">
+        <span class="font-semibold text-amber-400">Lectura del diagrama:</span>
+        <span>• Fila de <strong class="text-stone-200">abajo</strong> = 1ª cuerda (Fa, aguda)</span>
+        <span>• Fila de <strong class="text-stone-200">arriba</strong> = 5ª cuerda (La, grave)</span>
+        <span>• Trastes <strong class="text-stone-200">altos a la izquierda</strong>, <strong class="text-stone-200">bajos a la derecha</strong></span>
+        <span>• <strong class="text-stone-200">●</strong> dedo · <strong class="text-stone-200">○</strong> al aire (traste 0) · <strong class="text-stone-200">×</strong> no se toca (4ª y 5ª)</span>
+      </div>
+
+      <!-- Progresión Guardada -->
+      <div class="bg-wood-900/90 border border-wood-700/80 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-amber-100">Mi Progresión Guardada</h2>
+            <p class="text-xs text-stone-400">Arma la secuencia de acordes de tu canción y mándala directo al editor de tablaturas.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="sendProgressionToTab()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-xs font-semibold transition">
+              → Pasar a Tablatura
+            </button>
+            <button onclick="clearProgression()" class="px-3 py-2 rounded-xl bg-wood-950 hover:bg-red-950/50 border border-wood-700 hover:border-red-500/40 text-stone-400 hover:text-red-300 text-xs font-semibold transition">
+              Limpiar
+            </button>
+          </div>
+        </div>
+        <div id="progressionList" class="flex flex-wrap gap-3">
+          <!-- Chips de acordes guardados -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PESTAÑA 2: EDITOR PERSONALIZADO A MANO                -->
+    <!-- ===================================================== -->
+    <section id="sectionCustom" class="hidden space-y-6 fade-in">
+      <div class="bg-wood-900/90 border border-wood-700/80 rounded-2xl p-4 sm:p-6 shadow-xl space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="space-y-2 flex-1">
+            <label for="customChordName" class="block text-xs font-semibold uppercase tracking-wider text-amber-400/90">
+              Nombre de tu acorde o pisada
+            </label>
+            <input id="customChordName" type="text" value="Mi Pisada" oninput="updateCustomView()"
+              placeholder="Ej. Mi Re menor, Adorno Fa, etc."
+              class="w-full max-w-md bg-wood-950 border border-wood-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 rounded-xl px-4 py-2.5 text-sm font-semibold text-amber-50 outline-none transition" />
+          </div>
+
+          <div class="space-y-2">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-amber-400/90">
+              Traste más bajo (columna derecha)
+            </span>
+            <div class="flex items-center gap-2">
+              <button onclick="shiftCustomLowFret(-1)" class="w-10 h-10 rounded-xl bg-wood-950 hover:bg-wood-800 border border-wood-600 text-amber-300 font-bold text-lg transition">−</button>
+              <div id="customFretRangeLabel" class="min-w-[140px] text-center bg-wood-950 border border-wood-700 rounded-xl px-3 py-2 font-mono text-sm font-bold text-amber-200">
+                Trastes 4 – 0
+              </div>
+              <button onclick="shiftCustomLowFret(1)" class="w-10 h-10 rounded-xl bg-wood-950 hover:bg-wood-800 border border-wood-600 text-amber-300 font-bold text-lg transition">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start pt-2 border-t border-wood-700/70">
+          <!-- Cuadrícula Interactiva 5x5 -->
+          <div class="xl:col-span-7 space-y-3">
+            <p class="text-xs text-stone-400">
+              Haz clic en cualquier celda para poner o quitar un dedo (<span class="text-amber-300 font-semibold">●</span>). Usa los botones de la derecha de cada cuerda para marcarla al aire (<span class="text-amber-300 font-semibold">○</span>) o muteada (<span class="text-red-400 font-semibold">×</span>).
+            </p>
+            <div class="overflow-x-auto pb-2">
+              <div id="customInteractiveGrid" class="min-w-[420px] bg-wood-950 border border-wood-700 rounded-2xl p-4 space-y-2">
+                <!-- Generado dinámicamente por JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Vista Previa SVG + Verificación de Notas -->
+          <div class="xl:col-span-5 space-y-4">
+            <div id="customPreviewSvgWrap" class="bg-wood-950 border border-wood-700 rounded-2xl p-3">
+              <!-- SVG en vivo -->
+            </div>
+
+            <!-- Detector automático de acorde en tiempo real -->
+            <div id="customDetectedBox" class="bg-wood-950 border border-emerald-500/35 rounded-xl p-4 flex items-center justify-between gap-3">
+              <div class="space-y-0.5 min-w-0">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-emerald-400">Acorde detectado</div>
+                <div id="customDetectedChord" class="text-sm font-extrabold text-emerald-200 truncate">Sin cuerdas activas</div>
+                <div id="customDetectedDetail" class="text-[11px] text-stone-400 truncate">Marca al menos una cuerda en la cuadrícula</div>
+              </div>
+              <button id="btnUseDetectedName" onclick="applyDetectedChordName()" disabled
+                class="shrink-0 px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 disabled:opacity-40 disabled:cursor-not-allowed border border-emerald-500/40 text-emerald-200 text-xs font-bold transition">
+                Usar nombre
+              </button>
+            </div>
+
+            <div class="bg-wood-950 border border-amber-500/30 rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Notas que suenan (tiempo real)</span>
+                <span id="customFretsSummary" class="font-mono text-xs text-stone-400"></span>
+              </div>
+              <div id="customNotesReadout" class="text-sm font-bold text-amber-100">
+                Ninguna nota seleccionada
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="clearCustomGrid()" class="px-3 py-2.5 rounded-xl bg-wood-950 hover:bg-red-950/50 border border-wood-700 hover:border-red-500/40 text-xs font-semibold text-stone-300 hover:text-red-300 transition">
+                Limpiar cuadrícula
+              </button>
+              <button onclick="downloadDiagramPNG('svg-custom-live', (document.getElementById('customChordName').value || 'mi-pisada').replace(/[^a-zA-Z0-9_-]/g, '_'))" class="px-3 py-2.5 rounded-xl bg-wood-800 hover:bg-wood-700 border border-wood-600 text-xs font-semibold text-amber-200 transition">
+                ↓ Descargar PNG
+              </button>
+              <button onclick="saveCustomToProgression()" class="px-3 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-wood-950 text-xs font-bold shadow transition">
+                + Guardar en progresión
+              </button>
+              <button onclick="sendCustomToTab()" class="px-3 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-xs font-semibold transition">
+                → Enviar a Tablatura
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PESTAÑA 3: EDITOR DE TABLATURAS                       -->
+    <!-- ===================================================== -->
+    <section id="sectionTabs" class="hidden space-y-6 fade-in">
+      <div class="bg-wood-900/90 border border-wood-700/80 rounded-2xl p-4 sm:p-6 shadow-xl space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-amber-100">Editor de Tablaturas (5 Cuerdas)</h2>
+            <p class="text-xs text-stone-400">
+              Escribe el traste (0–19) o <span class="text-amber-300 font-mono">x</span> en cada casilla. Orientación: <span class="text-amber-300 font-semibold">5ª arriba (La) → 1ª abajo (Fa)</span>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="addProgressionChordsToTab()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-xs font-semibold transition">
+              + Insertar Progresión
+            </button>
+            <button onclick="addTabColumns(4)" class="px-3.5 py-2 rounded-xl bg-wood-800 hover:bg-wood-700 border border-wood-600 text-stone-200 text-xs font-semibold transition">
+              + 4 columnas
+            </button>
+            <button onclick="clearTabGrid()" class="px-3 py-2 rounded-xl bg-wood-950 hover:bg-red-950/50 border border-wood-700 hover:border-red-500/40 text-stone-400 hover:text-red-300 text-xs font-semibold transition">
+              Limpiar
+            </button>
+          </div>
+        </div>
+
+        <div id="tabHoverInfo" class="bg-wood-950 border border-wood-700 rounded-xl px-4 py-2 font-mono text-xs text-amber-300">
+          Pasa el cursor o escribe en una casilla para ver la nota
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <div id="tabGridWrapper" class="min-w-[680px] bg-wood-950 border border-wood-700 rounded-2xl p-4">
+            <!-- Generado dinámicamente por JS -->
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-wood-700/70">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="asciiOutput" class="text-xs font-semibold uppercase tracking-wider text-amber-400/90">
+              Exportar a texto (ASCII)
+            </label>
+            <div class="flex gap-2">
+              <button onclick="exportTabASCII()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-wood-950 text-xs font-bold transition">
+                Generar ASCII
+              </button>
+              <button onclick="copyAsciiText()" class="px-3.5 py-2 rounded-xl bg-wood-800 hover:bg-wood-700 border border-wood-600 text-amber-200 text-xs font-semibold transition">
+                Copiar
+              </button>
+            </div>
+          </div>
+          <textarea id="asciiOutput" rows="7" readonly placeholder="Aquí aparecerá tu tablatura lista para copiar y compartir..."
+            class="w-full bg-wood-950 border border-wood-700 rounded-xl p-4 font-mono text-xs text-amber-100 outline-none"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PESTAÑA 4: AFINADOR                                   -->
+    <!-- ===================================================== -->
+    <section id="sectionTuner" class="hidden space-y-6 fade-in">
+      <div class="bg-wood-900/90 border border-wood-700/80 rounded-2xl p-4 sm:p-6 shadow-xl space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-amber-100">Afinador de Bajo Quinto</h2>
+            <p class="text-xs text-stone-400">
+              Afinación estándar en cuartas: <span class="text-amber-300 font-mono">La · Re · Sol · Do · Fa</span> (5ª a 1ª).
+            </p>
+          </div>
+          <button id="tunerMicBtn" onclick="toggleTunerMic()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-wood-950 font-bold text-sm shadow transition">
+            Activar Micrófono
+          </button>
+        </div>
+
+        <!-- Medidor de afinación -->
+        <div class="bg-wood-950 border border-wood-700 rounded-2xl p-6 text-center space-y-4 max-w-xl mx-auto">
+          <div id="tunerTargetLabel" class="text-xs font-semibold uppercase tracking-wider text-stone-400">
+            Micrófono apagado
+          </div>
+          <div id="tunerNote" class="text-6xl font-extrabold text-amber-400 font-mono">--</div>
+          <div id="tunerFreq" class="text-sm font-mono text-stone-400">0.0 Hz</div>
+
+          <div class="relative h-6 bg-wood-900 border border-wood-700 rounded-full overflow-hidden">
+            <div class="absolute inset-y-0 left-1/2 w-0.5 bg-emerald-400/60 -ml-[1px]"></div>
+            <div id="tunerNeedle" style="left: 50%;" class="absolute top-0 bottom-0 w-3 -ml-1.5 rounded-full bg-amber-400 shadow transition-all duration-75"></div>
+          </div>
+
+          <div class="flex justify-between text-[11px] font-mono text-stone-500 px-1">
+            <span>-50c (Baja)</span>
+            <span id="tunerStatusText" class="font-bold text-stone-300">Centrado</span>
+            <span>+50c (Alta)</span>
+          </div>
+        </div>
+
+        <!-- Tonos de referencia -->
+        <div class="space-y-3 pt-2 border-t border-wood-700/70">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400/90 text-center">
+            Tonos de referencia (haz clic para escuchar)
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <button onclick="playReferenceTone(110.00, '5ª La (A2)')" class="py-3 px-2 rounded-xl bg-wood-950 hover:bg-wood-800 border border-wood-700 hover:border-amber-500/50 text-xs font-bold text-amber-200 transition">5ª La<br><span class="font-mono text-[10px] text-stone-400">110.0 Hz</span></button>
+            <button onclick="playReferenceTone(146.83, '4ª Re (D3)')" class="py-3 px-2 rounded-xl bg-wood-950 hover:bg-wood-800 border border-wood-700 hover:border-amber-500/50 text-xs font-bold text-amber-200 transition">4ª Re<br><span class="font-mono text-[10px] text-stone-400">146.8 Hz</span></button>
+            <button onclick="playReferenceTone(196.00, '3ª Sol (G3)')" class="py-3 px-2 rounded-xl bg-wood-950 hover:bg-wood-800 border border-wood-700 hover:border-amber-500/50 text-xs font-bold text-amber-200 transition">3ª Sol<br><span class="font-mono text-[10px] text-stone-400">196.0 Hz</span></button>
+            <button onclick="playReferenceTone(261.63, '2ª Do (C4)')" class="py-3 px-2 rounded-xl bg-wood-950 hover:bg-wood-800 border border-wood-700 hover:border-amber-500/50 text-xs font-bold text-amber-200 transition">2ª Do<br><span class="font-mono text-[10px] text-stone-400">261.6 Hz</span></button>
+            <button onclick="playReferenceTone(349.23, '1ª Fa (F4)')" class="py-3 px-2 rounded-xl bg-wood-950 hover:bg-wood-800 border border-wood-700 hover:border-amber-500/50 text-xs font-bold text-amber-200 transition">1ª Fa<br><span class="font-mono text-[10px] text-stone-400">349.2 Hz</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-2 space-y-2 text-xs text-stone-400 leading-relaxed" aria-label="Acerca de Bajo Quinto Studio">
+    <h2 class="text-sm font-bold text-amber-200">¿Qué es Bajo Quinto Studio?</h2>
+    <p>Herramienta gratis para tocar bajo quinto: genera diagramas de acordes (pisadas) mayores, menores, de 5, 7 y maj7, arma tu progresión, escribe tablaturas de 5 órdenes con 19 trastes y afina tu instrumento con el micrófono del celular. Pensada para regional mexicano. Funciona sin internet una vez abierta y se puede instalar como app.</p>
+    <p>Afinación usada: 1ª Fa · 2ª Do · 3ª Sol · 4ª Re · 5ª La.</p>
+  </section>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-stone-500 border-t border-wood-800/70 mt-10">
+    <strong class="text-amber-300/90">Bajo Quinto Studio by Gael Moreno</strong> · Reglas de afinación en cuartas (Fa · Do · Sol · Re · La) · Orientación horizontal con 1ª abajo y trastes altos a la izquierda.
+  </footer>
+
+  <!-- ===================================================== -->
+  <!-- LÓGICA DE LA APLICACIÓN                               -->
+  <!-- ===================================================== -->
+  <script>
+    // Orden cromático desde Do (0 a 11)
+    const NOTES_SHARP = ['Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si'];
+    const NOTES_FLAT_LABEL = [
+      'Do',
+      'Do# / Re♭',
+      'Re',
+      'Re# / Mi♭',
+      'Mi',
+      'Fa',
+      'Fa# / Sol♭',
+      'Sol',
+      'Sol# / La♭',
+      'La',
+      'La# / Si♭',
+      'Si'
+    ];
+    const NOTES_SHORT = ['Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si'];
+
+    // Afinación del bajo quinto (índice 0 = 1ª cuerda aguda Fa ... índice 4 = 5ª cuerda grave La)
+    // Valores en semitonos desde Do=0
+    const STRINGS = [
+      { num: 1, name: 'Fa', short: '1ª Fa', openMidi: 5 },  // F
+      { num: 2, name: 'Do', short: '2ª Do', openMidi: 0 },  // C
+      { num: 3, name: 'Sol', short: '3ª Sol', openMidi: 7 }, // G
+      { num: 4, name: 'Re', short: '4ª Re', openMidi: 2 },  // D
+      { num: 5, name: 'La', short: '5ª La', openMidi: 9 },  // A
+    ];
+
+    // Tabla de raíz "r" en la 1ª cuerda (Fa = 5): r=0 -> Fa, r=1 -> Fa#/Sol♭, ..., r=11 -> Mi
+    const ROOT_OPTIONS = [];
+    for (let r = 0; r < 12; r++) {
+      const noteIdx = (STRINGS[0].openMidi + r) % 12;
+      ROOT_OPTIONS.push({
+        r,
+        noteIdx,
+        label: `${NOTES_FLAT_LABEL[noteIdx]} (r = ${r})`,
+        shortLabel: noteIdx === 10 ? 'Si♭' : (noteIdx === 3 ? 'Mi♭' : (noteIdx === 8 ? 'La♭' : NOTES_SHORT[noteIdx]))
+      });
+    }
+
+    // Fórmulas móviles (1ª, 2ª, 3ª) en función de r
+    const CHORD_TYPES = {
+      major: {
+        id: 'major',
+        name: 'Mayor (Do a Mi)',
+        suffix: '',
+        minR: 3,
+        rangeNoteIdx: [0, 1, 2, 3, 4], // Do, Do#, Re, Re#, Mi
+        rangeLabel: 'Do a Mi',
+        desc: 'raíz en 1ª, 3ª mayor en 2ª, raíz en 3ª · Uso recomendado: Do a Mi',
+        calc: (r) => [r, r - 3, r - 2]
+      },
+      minor: {
+        id: 'minor',
+        name: 'Menor',
+        suffix: 'm',
+        minR: 4,
+        desc: 'raíz en 1ª, 3ª menor en 2ª, raíz en 3ª',
+        calc: (r) => [r, r - 4, r - 2]
+      },
+      m7: {
+        id: 'm7',
+        name: 'Menor 7 (Si♭ a Mi)',
+        suffix: 'm7',
+        minR: 5,
+        minFret: 1,
+        maxFret: 12,
+        rangeNoteIdx: [10, 11, 0, 1, 2, 3, 4], // Si♭, Si, Do, Do#, Re, Re#, Mi
+        rangeLabel: 'Si♭ a Mi',
+        desc: '(r-2, r-4, r-2) en 1ª·2ª·3ª · 7ªm, 3ªm y raíz · Trastes 1 al 12',
+        calc: (r) => [r - 2, r - 4, r - 2]
+      },
+      m7_4: {
+        id: 'm7_4',
+        name: 'Menor 7 Alt (Fa a La)',
+        suffix: 'm7',
+        minR: 0,
+        minFret: 1,
+        maxFret: 12,
+        rangeNoteIdx: [5, 6, 7, 8, 9], // Fa, Fa#, Sol, Sol#, La
+        rangeLabel: 'Fa a La',
+        desc: '(r+3, r+5, r+3, r+3) en 1ª·2ª·3ª·4ª · 3ªm, 5ª, 7ªm y raíz · Trastes 1 al 12',
+        calc: (r) => [r + 3, r + 5, r + 3, r + 3]
+      },
+      '5': {
+        id: '5',
+        name: '5 (Power chord)',
+        suffix: '5',
+        minR: 2,
+        desc: 'raíz en 1ª, 5ª en 2ª, raíz en 3ª',
+        calc: (r) => [r, r, r - 2]
+      },
+      '7': {
+        id: '7',
+        name: '7 (Dominante)',
+        suffix: '7',
+        minR: 3,
+        desc: '7ª menor en 1ª, 3ª mayor en 2ª, raíz en 3ª',
+        calc: (r) => [r - 2, r - 3, r - 2]
+      },
+      maj7: {
+        id: 'maj7',
+        name: 'Maj7',
+        suffix: 'maj7',
+        minR: 3,
+        desc: '7ª mayor en 1ª, 3ª mayor en 2ª, raíz en 3ª',
+        calc: (r) => [r - 1, r - 3, r - 2]
+      },
+      major4: {
+        id: 'major4',
+        name: 'Mayor Alt (Fa a Si)',
+        suffix: '',
+        minR: 0,
+        minFret: 1,
+        maxFret: 12,
+        rangeNoteIdx: [5, 6, 7, 8, 9, 10, 11], // Fa, Fa#, Sol, Sol#, La, La#, Si
+        rangeLabel: 'Fa a Si',
+        desc: '(r+4, r+5, r+5, r+3) en 1ª·2ª·3ª·4ª · Solo trastes 1 al 12',
+        calc: (r) => [r + 4, r + 5, r + 5, r + 3]
+      },
+      movil202: {
+        id: 'movil202',
+        name: 'Menor 7 (2·0·2)',
+        suffix: 'm7',
+        minR: 5,
+        desc: '(r-2, r-4, r-2) en 1ª·2ª·3ª · 7ªm, 3ªm y raíz (Si♭ = 3·1·3, La = 2·0·2)',
+        calc: (r) => [r - 2, r - 4, r - 2]
+      }
+    };
+
+    const MAX_FRET = 19;
+
+    // Estado de la aplicación
+    let state = {
+      selectedR: 9,        // Re por defecto (9·6·7)
+      chordType: 'major',
+      viewMode: 'both',    // 'both' | 'low' | 'high'
+      progression: [],     // Lista de { id, name, frets: [f1,f2,f3], notes: [n1,n2,n3], type }
+      tabCols: 16,
+      // tabData[stringIndex 0=5ª..4=1ª][col]
+      tabData: Array.from({ length: 5 }, () => Array(16).fill('')),
+      tabLabels: Array(16).fill(''),
+      // Estado del editor personalizado a mano
+      customLowFret: 0, // traste de la columna más a la derecha (0 a 15)
+      // customStrings[stringIdxFromFirst 0=1ª..4=5ª]: null | 'x' | 0..19
+      customStrings: [null, null, null, 'x', 'x']
+    };
+
+    // Escapar texto del usuario antes de meterlo en innerHTML / SVG
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    // Guardado automático en el navegador (no se pierde al recargar)
+    const STORAGE_KEY = 'bajoquinto-studio-v1';
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          progression: state.progression,
+          tabCols: state.tabCols,
+          tabData: state.tabData,
+          tabLabels: state.tabLabels,
+          customStrings: state.customStrings,
+          customLowFret: state.customLowFret
+        }));
+      } catch (e) { /* almacenamiento no disponible: se ignora */ }
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (Array.isArray(d.progression)) {
+          state.progression = d.progression
+            .filter(c => c && Array.isArray(c.frets) && Array.isArray(c.notes))
+            .map(c => ({ id: c.id, name: String(c.name || ''), frets: c.frets, notes: c.notes, type: c.type || 'custom' }));
+        }
+        const cols = parseInt(d.tabCols, 10);
+        if (cols >= 4 && cols <= 400 && Array.isArray(d.tabData) && d.tabData.length === 5 &&
+            d.tabData.every(row => Array.isArray(row) && row.length === cols) &&
+            Array.isArray(d.tabLabels) && d.tabLabels.length === cols) {
+          state.tabCols = cols;
+          state.tabData = d.tabData.map(row => row.map(v => String(v)));
+          state.tabLabels = d.tabLabels.map(v => String(v));
+        }
+        if (Array.isArray(d.customStrings) && d.customStrings.length === 5) {
+          state.customStrings = d.customStrings.map(v => (v === 'x' || (Number.isInteger(v) && v >= 0 && v <= MAX_FRET)) ? v : null);
+        }
+        if (Number.isInteger(d.customLowFret) && d.customLowFret >= 0 && d.customLowFret <= MAX_FRET - 4) {
+          state.customLowFret = d.customLowFret;
+        }
+      } catch (e) { /* datos corruptos: se ignoran */ }
+    }
+
+    // Toast notification helper
+    let toastTimer = null;
+    function showToast(msg, icon = '✓') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // Obtener nombre de nota dado stringIndex (0=1ª Fa ... 4=5ª La) y traste
+    function getNoteName(stringIdxFromFirst, fret) {
+      const noteIdx = (STRINGS[stringIdxFromFirst].openMidi + fret) % 12;
+      return NOTES_SHORT[noteIdx];
+    }
+
+    // Inicializar selector de raíz
+    function initRootSelect() {
+      const sel = document.getElementById('rootSelect');
+      sel.innerHTML = ROOT_OPTIONS.map(opt =>
+        `<option value="${opt.r}" ${opt.r === state.selectedR ? 'selected' : ''}>${opt.label}</option>`
+      ).join('');
+    }
+
+    // Cambio de pestaña
+    function switchTab(tab) {
+      const btnChords = document.getElementById('tabBtnChords');
+      const btnCustom = document.getElementById('tabBtnCustom');
+      const btnTabs = document.getElementById('tabBtnTabs');
+      const btnTuner = document.getElementById('tabBtnTuner');
+      const secChords = document.getElementById('sectionChords');
+      const secCustom = document.getElementById('sectionCustom');
+      const secTabs = document.getElementById('sectionTabs');
+      const secTuner = document.getElementById('sectionTuner');
+
+      const activeClass = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-wood-950 shadow';
+      const inactiveClass = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-stone-300 hover:text-amber-200';
+
+      secChords.classList.add('hidden');
+      secCustom.classList.add('hidden');
+      secTabs.classList.add('hidden');
+      secTuner.classList.add('hidden');
+      btnChords.className = inactiveClass;
+      btnCustom.className = inactiveClass;
+      btnTabs.className = inactiveClass;
+      btnTuner.className = inactiveClass;
+
+      if (tab === 'chords') {
+        secChords.classList.remove('hidden');
+        btnChords.className = activeClass;
+      } else if (tab === 'custom') {
+        secCustom.classList.remove('hidden');
+        btnCustom.className = activeClass;
+        updateCustomView();
+      } else if (tab === 'tuner') {
+        secTuner.classList.remove('hidden');
+        btnTuner.className = activeClass;
+      } else {
+        secTabs.classList.remove('hidden');
+        btnTabs.className = activeClass;
+        renderTabGrid();
+      }
+    }
+
+    function setChordType(type) {
+      state.chordType = type;
+      document.querySelectorAll('.chord-type-btn').forEach(btn => {
+        if (btn.dataset.type === type) {
+          btn.className = 'chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-amber-500 text-wood-950 border-amber-400 shadow';
+        } else {
+          btn.className = 'chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60';
+        }
+      });
+      updateChordView();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      ['both', 'low', 'high'].forEach(m => {
+        const el = document.getElementById('viewMode' + m.charAt(0).toUpperCase() + m.slice(1));
+        if (m === mode) {
+          el.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-wood-700 text-amber-200 border-amber-500/50';
+        } else {
+          el.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-wood-950 text-stone-400 border-wood-700 hover:text-stone-200';
+        }
+      });
+      updateChordView();
+    }
+
+    // Calcular posición y validez para un valor de r y tipo de acorde
+    function computePosition(r, typeId) {
+      const def = CHORD_TYPES[typeId];
+      const frets = def.calc(r); // [f1, f2, f3] o [f1, f2, f3, f4]
+      const minFret = Math.min(...frets);
+      const maxFret = Math.max(...frets);
+      const minAllowed = 1;
+      const maxAllowed = 12;
+      const valid = minFret >= minAllowed && maxFret <= maxAllowed;
+      let reason = '';
+      if (!valid) {
+        reason = `Fuera de rango permitido: solo se permiten trastes del 1 al 12 (esta cae en ${frets.join(' · ')}).`;
+      }
+
+      const notes = valid ? frets.map((f, idx) => getNoteName(idx, f)) : [];
+
+      return { r, frets, minFret, maxFret, valid, reason, notes, typeId, def };
+    }
+
+    // Generar SVG 5x5 con orientación exacta:
+    // - Fila ABAJO = 1ª cuerda (Fa)
+    // - Fila ARRIBA = 5ª cuerda (La)
+    // - Columna IZQUIERDA (0) = traste más alto
+    // - Columna DERECHA (4) = traste más bajo
+    function createDiagramSVG(pos, title, svgId) {
+      const frets = pos.frets; // [f1, f2, f3] o [f1, f2, f3, f4]
+      // Ventana de 5 trastes consecutivos
+      let highFret = Math.max(pos.r, ...frets);
+      // Asegurar que la ventana muestre todos los trastes y no baje de 0
+      let lowFret = highFret - 4;
+      if (lowFret < 0) {
+        lowFret = 0;
+        highFret = 4;
+      }
+      if (highFret > MAX_FRET) {
+        highFret = MAX_FRET;
+        lowFret = MAX_FRET - 4;
+      }
+      // Lista de columnas de izquierda (alto) a derecha (bajo)
+      const cols = [];
+      for (let f = highFret; f >= lowFret; f--) cols.push(f);
+
+      const W = 420;
+      const H = 250;
+      const padLeft = 58;
+      const padRight = 32;
+      const padTop = 44;
+      const padBottom = 46;
+      const gridW = W - padLeft - padRight;
+      const gridH = H - padTop - padBottom;
+      const colW = gridW / 5;
+      const rowH = gridH / 4; // 5 cuerdas => 4 espacios
+
+      // Y de cada cuerda: fila 0 arriba = 5ª, fila 4 abajo = 1ª
+      const stringY = (stringNum1to5) => {
+        const rowIndexFromTop = 5 - stringNum1to5;
+        return padTop + rowIndexFromTop * rowH;
+      };
+
+      // X del centro de una columna
+      const colCenterX = (colIdx) => padLeft + colIdx * colW + colW / 2;
+
+      let svg = `<svg id="${svgId}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="w-full h-auto max-w-[440px] mx-auto select-none">`;
+      // Fondo madera oscura
+      svg += `<rect x="0" y="0" width="${W}" height="${H}" rx="14" fill="#18120e" stroke="#3d2e22" stroke-width="1.5"/>`;
+
+      // Título pequeño superior
+      svg += `<text x="${W / 2}" y="22" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="13" font-weight="700">${title}</text>`;
+
+      // Marco de la cuadrícula (diapasón)
+      svg += `<rect x="${padLeft}" y="${padTop}" width="${gridW}" height="${gridH}" rx="4" fill="#211913" stroke="#564131" stroke-width="1.5"/>`;
+
+      // Cejuela visual si el traste 0 está a la derecha
+      if (lowFret === 0) {
+        const nutX = padLeft + 4 * colW;
+        svg += `<line x1="${nutX}" y1="${padTop}" x2="${nutX}" y2="${padTop + gridH}" stroke="#e7d9c4" stroke-width="4" />`;
+      }
+
+      // Líneas verticales (trastes)
+      for (let c = 1; c < 5; c++) {
+        const x = padLeft + c * colW;
+        svg += `<line x1="${x}" y1="${padTop}" x2="${x}" y2="${padTop + gridH}" stroke="#4a382a" stroke-width="1.5"/>`;
+      }
+
+      // Líneas horizontales (5 cuerdas) + etiquetas a la izquierda
+      const stringLabels = [
+        { num: 5, label: '5ª La' },
+        { num: 4, label: '4ª Re' },
+        { num: 3, label: '3ª Sol' },
+        { num: 2, label: '2ª Do' },
+        { num: 1, label: '1ª Fa' },
+      ];
+      stringLabels.forEach((s) => {
+        const y = stringY(s.num);
+        const thickness = 1.2 + (s.num - 1) * 0.45;
+        svg += `<line x1="${padLeft}" y1="${y}" x2="${padLeft + gridW}" y2="${y}" stroke="${s.num <= 3 ? '#c8a97e' : '#574637'}" stroke-width="${thickness}"/>`;
+        svg += `<text x="${padLeft - 10}" y="${y + 4}" text-anchor="end" fill="${s.num <= 3 ? '#f5efe6' : '#78716c'}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">${s.label}</text>`;
+      });
+
+      // Números de traste debajo de cada columna
+      cols.forEach((fretNum, cIdx) => {
+        const x = colCenterX(cIdx);
+        svg += `<text x="${x}" y="${padTop + gridH + 22}" text-anchor="middle" fill="${fretNum === 0 ? '#fbbf24' : '#a8a29e'}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${fretNum === 0 ? '0 (aire)' : fretNum}</text>`;
+      });
+
+      // Etiquetas de dirección
+      svg += `<text x="${padLeft}" y="${padTop + gridH + 38}" text-anchor="start" fill="#78716c" font-family="Inter, sans-serif" font-size="9">← Trastes altos (cuerpo)</text>`;
+      svg += `<text x="${padLeft + gridW}" y="${padTop + gridH + 38}" text-anchor="end" fill="#78716c" font-family="Inter, sans-serif" font-size="9">Trastes bajos (cejuela) →</text>`;
+
+      // "X" en cuerdas que no se tocan (4ª y 5ª, o solo 5ª si la forma usa 4 cuerdas)
+      const mutedStrings = frets.length === 4 ? [5] : [4, 5];
+      mutedStrings.forEach(sNum => {
+        const y = stringY(sNum);
+        const x = padLeft + gridW + 14;
+        svg += `<text x="${x}" y="${y + 5}" text-anchor="middle" fill="#ef4444" font-family="Inter, sans-serif" font-size="15" font-weight="800">×</text>`;
+      });
+
+      // Puntos negros (dedos) o círculos vacíos (traste 0 al aire)
+      frets.forEach((fret, idx) => {
+        const sNum = idx + 1; // 1, 2, 3
+        const cIdx = cols.indexOf(fret);
+        if (cIdx === -1) return;
+        const cx = colCenterX(cIdx);
+        const cy = stringY(sNum);
+        const note = getNoteName(idx, fret);
+
+        if (fret === 0) {
+          // Círculo vacío (aro) para cuerda al aire
+          svg += `<circle cx="${cx}" cy="${cy}" r="11" fill="#18120e" stroke="#fbbf24" stroke-width="3"/>`;
+          svg += `<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="8.5" font-weight="800">${note}</text>`;
+        } else {
+          // Punto sólido negro/ámbar borde
+          svg += `<circle cx="${cx}" cy="${cy}" r="12" fill="#0a0806" stroke="#f59e0b" stroke-width="2.5"/>`;
+          svg += `<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" fill="#fef3c7" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">${note}</text>`;
+        }
+      });
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // Descargar un SVG como PNG
+    function downloadDiagramPNG(svgId, filename) {
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+      try {
+        const serializer = new XMLSerializer();
+        const source = serializer.serializeToString(svgEl);
+        const svgBlob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = () => {
+          const scale = 2.5;
+          const canvas = document.createElement('canvas');
+          canvas.width = 420 * scale;
+          canvas.height = 250 * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          const pngUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = `${filename}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(`Diagrama descargado como ${filename}.png`);
+        };
+        img.src = url;
+      } catch (e) {
+        showToast('No se pudo exportar la imagen PNG', '!');
+      }
+    }
+
+    // Renderizar la tarjeta de un diagrama (o aviso si no cabe)
+    function renderPositionCard(pos, label, isComfortable, chordName, svgId) {
+      if (!pos.valid) {
+        return `
+          <div class="bg-wood-900/70 border border-dashed border-red-500/40 rounded-2xl p-5 flex flex-col justify-center items-center text-center min-h-[260px] space-y-2">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/15 text-red-300 border border-red-500/30">${label}</span>
+            <p class="text-sm font-semibold text-red-200">No disponible (rango limitado a trastes 1–12)</p>
+            <p class="text-xs text-stone-400 max-w-xs">${pos.reason}</p>
+          </div>
+        `;
+      }
+
+      const fretStr = pos.frets.join(' · ');
+      const noteStr = pos.notes.join(' · ');
+      const safeName = (chordName + '_' + label).replace(/[^a-zA-Z0-9_-]/g, '');
+
+      return `
+        <div class="bg-wood-900/90 border ${isComfortable ? 'border-amber-500/60 shadow-lg shadow-amber-950/50' : 'border-wood-700'} rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isComfortable ? 'bg-amber-500 text-wood-950' : 'bg-wood-800 text-stone-200 border border-wood-600'}">
+                ${label} (r = ${pos.r})
+              </span>
+              ${isComfortable ? `<span class="text-[11px] font-semibold text-amber-300">★ Más cómoda</span>` : ''}
+            </div>
+            <button onclick="downloadDiagramPNG('${svgId}', '${safeName}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-wood-800 hover:bg-wood-700 border border-wood-600 text-amber-200 transition">
+              ↓ PNG
+            </button>
+          </div>
+
+          ${createDiagramSVG(pos, `${chordName} — ${fretStr}`, svgId)}
+
+          <div class="bg-wood-950 border border-wood-700/80 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="text-stone-400">Trastes (1ª · 2ª · 3ª):</span>
+              <span class="font-mono font-bold text-amber-300 ml-1">${fretStr}</span>
+            </div>
+            <div>
+              <span class="text-stone-400">Notas:</span>
+              <span class="font-semibold text-amber-100 ml-1">${noteStr}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Actualizar toda la vista de acordes
+    function updateChordView() {
+      state.selectedR = parseInt(document.getElementById('rootSelect').value, 10);
+      const rootOpt = ROOT_OPTIONS[state.selectedR];
+      const def = CHORD_TYPES[state.chordType];
+      const chordName = `${rootOpt.shortLabel}${def.suffix}`;
+
+      const lowPos = computePosition(state.selectedR, state.chordType);
+      const highPos = computePosition(state.selectedR + 12, state.chordType);
+
+      // Cuál es la más cómoda (la válida con menor r)
+      const comfortableIsLow = lowPos.valid;
+
+      // Resumen superior
+      const primaryPos = lowPos.valid ? lowPos : (highPos.valid ? highPos : null);
+      const summaryEl = document.getElementById('chordSummaryCard');
+      const noteIdx = (STRINGS[0].openMidi + state.selectedR) % 12;
+      const outOfRange = Array.isArray(def.rangeNoteIdx) && !def.rangeNoteIdx.includes(noteIdx);
+      const rangeWarningHtml = outOfRange
+        ? `<div class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300">⚠ Esta pisada normalmente se usa de <strong>${def.rangeLabel}</strong></div>`
+        : '';
+
+      if (primaryPos) {
+        summaryEl.innerHTML = `
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl sm:text-3xl font-extrabold text-amber-400">${chordName}</span>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-wood-950 border border-wood-700 text-stone-300 font-medium">${def.name}</span>
+            </div>
+            <p class="text-xs text-stone-400 mt-1">Fórmula: <span class="font-mono text-stone-200">${def.desc}</span></p>
+            ${rangeWarningHtml}
+          </div>
+          <div class="bg-wood-950 border border-amber-500/30 rounded-xl px-4 py-3 text-right">
+            <div class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Resumen recomendado</div>
+            <div class="font-mono text-sm sm:text-base font-bold text-amber-200 mt-0.5">
+              ${chordName}: ${primaryPos.frets.join(' · ')} <span class="text-stone-400 font-sans font-normal">(${primaryPos.notes.join(', ')})</span>
+            </div>
+          </div>
+        `;
+      } else {
+        summaryEl.innerHTML = `
+          <div class="text-red-300 text-sm font-semibold">
+            Ninguna posición de ${chordName} cae dentro del rango permitido (trastes 1–12) con esta forma.
+          </div>
+        `;
+      }
+
+      // Renderizar diagramas principales según viewMode
+      const container = document.getElementById('diagramsContainer');
+      let html = '';
+      if (state.viewMode === 'both') {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
+        html += renderPositionCard(lowPos, 'Posición Baja', comfortableIsLow, chordName, 'svg-main-low');
+        html += renderPositionCard(highPos, 'Posición Alta', !comfortableIsLow && highPos.valid, chordName, 'svg-main-high');
+      } else if (state.viewMode === 'low') {
+        container.className = 'grid grid-cols-1 max-w-xl mx-auto';
+        html += renderPositionCard(lowPos, 'Posición Baja', lowPos.valid, chordName, 'svg-main-low');
+      } else {
+        container.className = 'grid grid-cols-1 max-w-xl mx-auto';
+        html += renderPositionCard(highPos, 'Posición Alta', highPos.valid, chordName, 'svg-main-high');
+      }
+      container.innerHTML = html;
+
+      // Alternativa en Forma 5 (Power chord)
+      const showPower = document.getElementById('showPowerAlt').checked;
+      const powerSection = document.getElementById('powerAltSection');
+      if (showPower && state.chordType !== '5') {
+        const pLow = computePosition(state.selectedR, '5');
+        const pHigh = computePosition(state.selectedR + 12, '5');
+        const pName = `${rootOpt.shortLabel}5`;
+        powerSection.innerHTML = `
+          <div class="pt-2">
+            <h3 class="text-sm font-bold text-amber-300 mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              Alternativa en Forma 5 (${pName}) — Sirve igual para mayor o menor
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${renderPositionCard(pLow, 'Forma 5 Baja', pLow.valid, pName, 'svg-p5-low')}
+              ${renderPositionCard(pHigh, 'Forma 5 Alta', !pLow.valid && pHigh.valid, pName, 'svg-p5-high')}
+            </div>
+          </div>
+        `;
+      } else {
+        powerSection.innerHTML = '';
+      }
+    }
+
+    // Guardar acorde actual en la progresión
+    function saveCurrentToProgression() {
+      const rootOpt = ROOT_OPTIONS[state.selectedR];
+      const def = CHORD_TYPES[state.chordType];
+      const lowPos = computePosition(state.selectedR, state.chordType);
+      const highPos = computePosition(state.selectedR + 12, state.chordType);
+      const pos = lowPos.valid ? lowPos : (highPos.valid ? highPos : null);
+      if (!pos) {
+        showToast('Este acorde no tiene una posición válida para guardar', '!');
+        return;
+      }
+      const name = `${rootOpt.shortLabel}${def.suffix}`;
+      state.progression.push({
+        id: Date.now() + Math.random(),
+        name,
+        frets: [...pos.frets],
+        notes: [...pos.notes],
+        type: state.chordType
+      });
+      renderProgression();
+      showToast(`${name} (${pos.frets.join('·')}) guardado en tu progresión`);
+    }
+
+    function removeFromProgression(id) {
+      state.progression = state.progression.filter(c => c.id !== id);
+      renderProgression();
+    }
+
+    function clearProgression() {
+      state.progression = [];
+      renderProgression();
+      showToast('Progresión vaciada');
+    }
+
+    function renderProgression() {
+      saveState();
+      const list = document.getElementById('progressionList');
+      if (state.progression.length === 0) {
+        list.innerHTML = `<p class="text-xs text-stone-500 italic">Aún no hay acordes guardados. Usa "+ Guardar en progresión" o carga el ejemplo "Me Vale V".</p>`;
+        return;
+      }
+      list.innerHTML = state.progression.map(c => `
+        <div class="group bg-wood-950 border border-wood-700 hover:border-amber-500/50 rounded-xl px-3.5 py-2.5 flex items-center gap-3 transition">
+          <div>
+            <div class="text-sm font-extrabold text-amber-300 leading-tight">${esc(c.name)}</div>
+            <div class="font-mono text-[11px] text-stone-300">${c.frets.map(esc).join(' · ')} <span class="text-stone-500 font-sans">(${c.notes.map(esc).join(', ')})</span></div>
+          </div>
+          <button onclick="removeFromProgression(${c.id})" title="Quitar" class="text-stone-500 hover:text-red-400 text-xs font-bold px-1.5 py-0.5 rounded transition">×</button>
+        </div>
+      `).join('');
+    }
+
+    // Cargar ejemplo ya comprobado: "Me Vale V" de Tito Double P
+    function loadMeValeV() {
+      state.progression = [
+        { id: 1, name: 'Fa', frets: [12, 9, 10], notes: ['Fa', 'La', 'Fa'], type: 'major' },
+        { id: 2, name: 'Si♭', frets: [5, 2, 3], notes: ['Si♭', 'Re', 'Si♭'], type: 'major' },
+        { id: 3, name: 'Sol m', frets: [14, 10, 12], notes: ['Sol', 'La#', 'Sol'], type: 'minor' },
+        { id: 4, name: 'Re m', frets: [9, 5, 7], notes: ['Re', 'Fa', 'Re'], type: 'minor' }
+      ];
+      renderProgression();
+      showToast('Ejemplo "Me Vale V" cargado (Fa, Si♭, Sol m, Re m)');
+    }
+
+    // Enviar progresión al editor de tablaturas
+    function sendProgressionToTab() {
+      if (state.progression.length === 0) {
+        showToast('Primero guarda algunos acordes en tu progresión', '!');
+        return;
+      }
+      switchTab('tabs');
+      addProgressionChordsToTab();
+    }
+
+    // =====================================================
+    // EDITOR PERSONALIZADO A MANO (5x5 INTERACTIVO)
+    // =====================================================
+    const DETECT_NOTE_NAMES = ['Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'Si♭', 'Si'];
+    let lastDetectedChordName = '';
+
+    // Detector automático de acordes para las cuerdas activas del constructor manual
+    function detectCustomChord(frets) {
+      const active = [];
+      for (let sIdx = 0; sIdx < 5; sIdx++) {
+        const val = frets[sIdx];
+        if (typeof val === 'number') {
+          const pc = ((STRINGS[sIdx].openMidi + val) % 12 + 12) % 12;
+          active.push({ sIdx, fret: val, pc, noteName: DETECT_NOTE_NAMES[pc] });
+        }
+      }
+
+      if (active.length === 0) {
+        return {
+          name: 'Sin cuerdas activas',
+          detail: 'Marca al menos una cuerda en la cuadrícula',
+          fillName: ''
+        };
+      }
+
+      // Clases de altura únicas (0-11)
+      const uniquePcs = [];
+      active.forEach(a => {
+        if (!uniquePcs.includes(a.pc)) uniquePcs.push(a.pc);
+      });
+      const uniqueNames = uniquePcs.map(pc => DETECT_NOTE_NAMES[pc]);
+
+      // 1) Formas móviles conocidas del bajo quinto (1ª, 2ª, 3ª, 4ª cuerdas)
+      if (active.length >= 3) {
+        const fretByString = [0, 1, 2, 3, 4].map(i =>
+          typeof frets[i] === 'number' ? frets[i] : null
+        );
+        const [f1, f2, f3, f4] = fretByString;
+
+        // Mayor Alt (4 cuerdas): (r+4, r+5, r+5, r+3) => f4 es raíz
+        if (f4 !== null && f1 === f4 + 1 && f2 === f4 + 2 && f3 === f4 + 2) {
+          const rootName = DETECT_NOTE_NAMES[(STRINGS[3].openMidi + f4) % 12];
+          return {
+            name: `${rootName} mayor`,
+            detail: `Forma Mayor Alt · ${uniqueNames.join(' · ')}`,
+            fillName: rootName
+          };
+        }
+
+        // Menor 7 Alt (4 cuerdas): (r+3, r+5, r+3, r+3) => f4 es raíz
+        if (f4 !== null && f1 === f4 && f2 === f4 + 2 && f3 === f4) {
+          const rootName = DETECT_NOTE_NAMES[(STRINGS[3].openMidi + f4) % 12];
+          return {
+            name: `${rootName} m7`,
+            detail: `Forma Menor 7 Alt (4c) · ${uniqueNames.join(' · ')}`,
+            fillName: `${rootName}m7`
+          };
+        }
+
+        // Formas de 3 cuerdas (1ª, 2ª, 3ª)
+        if (f4 === null) {
+          const rPc = (STRINGS[0].openMidi + f1) % 12;
+          const rName = DETECT_NOTE_NAMES[rPc];
+          if (f2 === f1 - 3 && f3 === f1 - 2) {
+            return {
+              name: `${rName} mayor (sin 5ª)`,
+              detail: `Forma Mayor 3c · ${uniqueNames.join(' · ')}`,
+              fillName: rName
+            };
+          }
+          if (f2 === f1 - 4 && f3 === f1 - 2) {
+            return {
+              name: `${rName} m (sin 5ª)`,
+              detail: `Forma Menor 3c · ${uniqueNames.join(' · ')}`,
+              fillName: `${rName}m`
+            };
+          }
+          if (f2 === f1 - 2 && f3 === f1) {
+            const rootM7 = DETECT_NOTE_NAMES[(STRINGS[2].openMidi + f3) % 12];
+            return {
+              name: `${rootM7} m7 (sin 5ª)`,
+              detail: `Forma Menor 7 (3c) · ${uniqueNames.join(' · ')}`,
+              fillName: `${rootM7}m7`
+            };
+          }
+          if (f2 === f1 && f3 === f1 - 2) {
+            return {
+              name: `${rName}5`,
+              detail: `Forma 5 (Power) · ${uniqueNames.join(' · ')}`,
+              fillName: `${rName}5`
+            };
+          }
+          if (f2 === f1 - 1 && f3 === f1) {
+            const root7 = DETECT_NOTE_NAMES[(STRINGS[2].openMidi + f3) % 12];
+            return {
+              name: `${root7}7 (sin 5ª)`,
+              detail: `Forma 7 (Dom) · ${uniqueNames.join(' · ')}`,
+              fillName: `${root7}7`
+            };
+          }
+          if (f2 === f1 - 2 && f3 === f1 - 1) {
+            const rootMaj7 = DETECT_NOTE_NAMES[(STRINGS[2].openMidi + f3) % 12];
+            return {
+              name: `${rootMaj7}maj7 (sin 5ª)`,
+              detail: `Forma Maj7 · ${uniqueNames.join(' · ')}`,
+              fillName: `${rootMaj7}maj7`
+            };
+          }
+          if (f2 === f1 - 2 && f3 === f1) {
+            return {
+              name: `${rName} (2·0·2)`,
+              detail: `Pisada móvil 2·0·2 · ${uniqueNames.join(' · ')}`,
+              fillName: `${rName}`
+            };
+          }
+        }
+      }
+
+      // 2) Intervalos / díadas cuando solo hay 2 notas distintas
+      if (uniquePcs.length === 2) {
+        const [a, b] = uniquePcs;
+        const diff = (b - a + 12) % 12;
+        const nA = DETECT_NOTE_NAMES[a];
+        const nB = DETECT_NOTE_NAMES[b];
+        const dyadMap = {
+          7: { name: `${nA}5`, detail: `Quinta justa (${nA} · ${nB})`, fillName: `${nA}5` },
+          5: { name: `${nB}5`, detail: `Quinta justa (${nB} · ${nA})`, fillName: `${nB}5` },
+          4: { name: `${nA} mayor (sin 5ª)`, detail: `Tercera mayor (${nA} · ${nB})`, fillName: nA },
+          8: { name: `${nB} mayor (sin 5ª)`, detail: `Tercera mayor (${nB} · ${nA})`, fillName: nB },
+          3: { name: `${nA} m (sin 5ª)`, detail: `Tercera menor (${nA} · ${nB})`, fillName: `${nA}m` },
+          9: { name: `${nB} m (sin 5ª)`, detail: `Tercera menor (${nB} · ${nA})`, fillName: `${nB}m` },
+          10: { name: `${nA}7 (sin 3ª/5ª)`, detail: `Séptima menor (${nA} · ${nB})`, fillName: `${nA}7` },
+          2: { name: `${nB}7 (sin 3ª/5ª)`, detail: `Séptima menor (${nB} · ${nA})`, fillName: `${nB}7` },
+          11: { name: `${nA}maj7 (sin 3ª/5ª)`, detail: `Séptima mayor (${nA} · ${nB})`, fillName: `${nA}maj7` },
+          1: { name: `${nB}maj7 (sin 3ª/5ª)`, detail: `Séptima mayor (${nB} · ${nA})`, fillName: `${nB}maj7` }
+        };
+        if (dyadMap[diff]) return dyadMap[diff];
+      }
+
+      // 3) Plantillas armónicas estándar (completas e incompletas sin 5ª)
+      const templates = [
+        { label: 'mayor', suffix: '', iv: [0, 4, 7] },
+        { label: 'm', suffix: 'm', iv: [0, 3, 7] },
+        { label: '5', suffix: '5', iv: [0, 7] },
+        { label: '7', suffix: '7', iv: [0, 4, 7, 10] },
+        { label: 'maj7', suffix: 'maj7', iv: [0, 4, 7, 11] },
+        { label: 'm7', suffix: 'm7', iv: [0, 3, 7, 10] },
+        { label: 'sus2', suffix: 'sus2', iv: [0, 2, 7] },
+        { label: 'sus4', suffix: 'sus4', iv: [0, 5, 7] },
+        { label: 'dim', suffix: 'dim', iv: [0, 3, 6] },
+        { label: 'aug', suffix: 'aug', iv: [0, 4, 8] },
+        { label: '6', suffix: '6', iv: [0, 4, 7, 9] },
+        { label: 'm6', suffix: 'm6', iv: [0, 3, 7, 9] },
+        { label: 'add9', suffix: 'add9', iv: [0, 2, 4, 7] },
+        // Voces incompletas sin 5ª
+        { label: '7 (sin 5ª)', suffix: '7', iv: [0, 4, 10] },
+        { label: 'maj7 (sin 5ª)', suffix: 'maj7', iv: [0, 4, 11] },
+        { label: 'm7 (sin 5ª)', suffix: 'm7', iv: [0, 3, 10] }
+      ];
+
+      let bestMatch = null;
+      const lowestActive = [...active].sort((a, b) => b.sIdx - a.sIdx)[0];
+
+      for (const rootPc of uniquePcs) {
+        const intervals = uniquePcs.map(pc => (pc - rootPc + 12) % 12).sort((a, b) => a - b);
+        const ivKey = intervals.join(',');
+
+        for (const tpl of templates) {
+          if (tpl.iv.join(',') === ivKey) {
+            const isBass = lowestActive && lowestActive.pc === rootPc ? 2 : 0;
+            const score = (tpl.iv.length === uniquePcs.length ? 10 : 5) + isBass;
+            if (!bestMatch || score > bestMatch.score) {
+              const rName = DETECT_NOTE_NAMES[rootPc];
+              bestMatch = {
+                score,
+                name: `${rName} ${tpl.label}`.trim(),
+                detail: `Notas: ${uniqueNames.join(' · ')}`,
+                fillName: `${rName}${tpl.suffix}`
+              };
+            }
+          }
+        }
+      }
+
+      if (bestMatch) {
+        return { name: bestMatch.name, detail: bestMatch.detail, fillName: bestMatch.fillName };
+      }
+
+      return {
+        name: 'Combinación personalizada',
+        detail: `Notas: ${uniqueNames.join(' · ')}`,
+        fillName: uniqueNames.join('-')
+      };
+    }
+
+    function applyDetectedChordName() {
+      if (!lastDetectedChordName) return;
+      document.getElementById('customChordName').value = lastDetectedChordName;
+      updateCustomView();
+      showToast(`Nombre actualizado a "${lastDetectedChordName}"`);
+    }
+
+    function shiftCustomLowFret(delta) {
+      const next = Math.max(0, Math.min(MAX_FRET - 4, state.customLowFret + delta));
+      if (next === state.customLowFret) return;
+      state.customLowFret = next;
+      updateCustomView();
+    }
+
+    function toggleCustomCell(sIdx, fret) {
+      if (state.customStrings[sIdx] === fret) {
+        state.customStrings[sIdx] = null;
+      } else {
+        state.customStrings[sIdx] = fret;
+      }
+      updateCustomView();
+    }
+
+    function toggleCustomStringState(sIdx, targetState) {
+      if (state.customStrings[sIdx] === targetState) {
+        state.customStrings[sIdx] = null;
+      } else {
+        state.customStrings[sIdx] = targetState;
+      }
+      updateCustomView();
+    }
+
+    function clearCustomGrid() {
+      state.customStrings = [null, null, null, null, null];
+      updateCustomView();
+      showToast('Cuadrícula personalizada limpiada');
+    }
+
+    function getCustomCols() {
+      const high = state.customLowFret + 4;
+      const cols = [];
+      for (let f = high; f >= state.customLowFret; f--) cols.push(f);
+      return cols;
+    }
+
+    function renderCustomInteractiveGrid() {
+      const wrap = document.getElementById('customInteractiveGrid');
+      const cols = getCustomCols();
+      const rowOrder = [4, 3, 2, 1, 0]; // 5ª arriba -> 1ª abajo
+
+      document.getElementById('customFretRangeLabel').textContent = `Trastes ${cols[0]} – ${cols[4]}`;
+
+      let html = `<div class="grid grid-cols-[64px_repeat(5,1fr)_76px] gap-1.5 items-center mb-1">`;
+      html += `<div></div>`;
+      cols.forEach(f => {
+        html += `<div class="text-center font-mono text-[11px] font-bold ${f === 0 ? 'text-amber-400' : 'text-stone-400'}">${f === 0 ? '0 (aire)' : f}</div>`;
+      });
+      html += `<div class="text-center text-[10px] font-semibold uppercase text-stone-500">Estado</div></div>`;
+
+      rowOrder.forEach(sIdx => {
+        const s = STRINGS[sIdx];
+        const cur = state.customStrings[sIdx];
+        html += `<div class="grid grid-cols-[64px_repeat(5,1fr)_76px] gap-1.5 items-center">`;
+        html += `<div class="font-mono text-xs font-bold ${s.num <= 3 ? 'text-amber-200' : 'text-stone-400'}">${s.short}</div>`;
+
+        cols.forEach(f => {
+          const isSelected = cur === f;
+          const note = getNoteName(sIdx, f);
+          html += `
+            <button onclick="toggleCustomCell(${sIdx}, ${f})"
+              title="${s.short} traste ${f} = ${note}"
+              class="h-11 rounded-lg border transition flex items-center justify-center relative
+              ${isSelected
+                ? (f === 0 ? 'bg-wood-900 border-amber-400 ring-1 ring-amber-400' : 'bg-wood-800 border-amber-500 ring-1 ring-amber-500/60')
+                : 'bg-wood-900/70 border-wood-800 hover:border-amber-500/40 hover:bg-wood-800/60'}">
+              ${isSelected
+                ? (f === 0
+                  ? `<span class="w-7 h-7 rounded-full border-2 border-amber-400 flex items-center justify-center text-[10px] font-extrabold text-amber-300">${note}</span>`
+                  : `<span class="w-7 h-7 rounded-full bg-wood-950 border-2 border-amber-500 flex items-center justify-center text-[10px] font-bold text-amber-100">${note}</span>`)
+                : `<span class="w-full h-[2px] bg-wood-700/80 block"></span>`}
+            </button>
+          `;
+        });
+
+        html += `<div class="flex items-center justify-center gap-1">
+          <button onclick="toggleCustomStringState(${sIdx}, 0)" title="Al aire (traste 0)"
+            class="w-8 h-8 rounded-lg border text-xs font-extrabold transition ${cur === 0 ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-wood-900 border-wood-700 text-stone-400 hover:text-amber-200'}">○</button>
+          <button onclick="toggleCustomStringState(${sIdx}, 'x')" title="No tocar (muteada)"
+            class="w-8 h-8 rounded-lg border text-xs font-extrabold transition ${cur === 'x' ? 'bg-red-500/20 border-red-400 text-red-300' : 'bg-wood-900 border-wood-700 text-stone-400 hover:text-red-300'}">×</button>
+        </div>`;
+
+        html += `</div>`;
+      });
+
+      html += `<div class="flex justify-between text-[10px] text-stone-500 pt-1 px-1">
+        <span>← Trastes altos (cuerpo)</span>
+        <span>Trastes bajos (cejuela) →</span>
+      </div>`;
+
+      wrap.innerHTML = html;
+    }
+
+    function createCustomDiagramSVG(title) {
+      const cols = getCustomCols();
+      const W = 420;
+      const H = 250;
+      const padLeft = 58;
+      const padRight = 32;
+      const padTop = 44;
+      const padBottom = 46;
+      const gridW = W - padLeft - padRight;
+      const gridH = H - padTop - padBottom;
+      const colW = gridW / 5;
+      const rowH = gridH / 4;
+      const stringY = (stringNum1to5) => padTop + (5 - stringNum1to5) * rowH;
+      const colCenterX = (colIdx) => padLeft + colIdx * colW + colW / 2;
+
+      let svg = `<svg id="svg-custom-live" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="w-full h-auto max-w-[440px] mx-auto select-none">`;
+      svg += `<rect x="0" y="0" width="${W}" height="${H}" rx="14" fill="#18120e" stroke="#3d2e22" stroke-width="1.5"/>`;
+      svg += `<text x="${W / 2}" y="22" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="13" font-weight="700">${esc(title)}</text>`;
+      svg += `<rect x="${padLeft}" y="${padTop}" width="${gridW}" height="${gridH}" rx="4" fill="#211913" stroke="#564131" stroke-width="1.5"/>`;
+
+      if (state.customLowFret === 0) {
+        const nutX = padLeft + 4 * colW;
+        svg += `<line x1="${nutX}" y1="${padTop}" x2="${nutX}" y2="${padTop + gridH}" stroke="#e7d9c4" stroke-width="4" />`;
+      }
+
+      for (let c = 1; c < 5; c++) {
+        const x = padLeft + c * colW;
+        svg += `<line x1="${x}" y1="${padTop}" x2="${x}" y2="${padTop + gridH}" stroke="#4a382a" stroke-width="1.5"/>`;
+      }
+
+      const stringLabels = [
+        { num: 5, label: '5ª La' },
+        { num: 4, label: '4ª Re' },
+        { num: 3, label: '3ª Sol' },
+        { num: 2, label: '2ª Do' },
+        { num: 1, label: '1ª Fa' },
+      ];
+      stringLabels.forEach((s) => {
+        const y = stringY(s.num);
+        const thickness = 1.2 + (s.num - 1) * 0.45;
+        svg += `<line x1="${padLeft}" y1="${y}" x2="${padLeft + gridW}" y2="${y}" stroke="${s.num <= 3 ? '#c8a97e' : '#574637'}" stroke-width="${thickness}"/>`;
+        svg += `<text x="${padLeft - 10}" y="${y + 4}" text-anchor="end" fill="${s.num <= 3 ? '#f5efe6' : '#78716c'}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">${s.label}</text>`;
+      });
+
+      cols.forEach((fretNum, cIdx) => {
+        const x = colCenterX(cIdx);
+        svg += `<text x="${x}" y="${padTop + gridH + 22}" text-anchor="middle" fill="${fretNum === 0 ? '#fbbf24' : '#a8a29e'}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${fretNum === 0 ? '0 (aire)' : fretNum}</text>`;
+      });
+
+      svg += `<text x="${padLeft}" y="${padTop + gridH + 38}" text-anchor="start" fill="#78716c" font-family="Inter, sans-serif" font-size="9">← Trastes altos (cuerpo)</text>`;
+      svg += `<text x="${padLeft + gridW}" y="${padTop + gridH + 38}" text-anchor="end" fill="#78716c" font-family="Inter, sans-serif" font-size="9">Trastes bajos (cejuela) →</text>`;
+
+      state.customStrings.forEach((val, sIdx) => {
+        const sNum = sIdx + 1;
+        const cy = stringY(sNum);
+        if (val === 'x') {
+          const x = padLeft + gridW + 14;
+          svg += `<text x="${x}" y="${cy + 5}" text-anchor="middle" fill="#ef4444" font-family="Inter, sans-serif" font-size="15" font-weight="800">×</text>`;
+        } else if (typeof val === 'number') {
+          const note = getNoteName(sIdx, val);
+          const cIdx = cols.indexOf(val);
+          if (cIdx !== -1) {
+            const cx = colCenterX(cIdx);
+            if (val === 0) {
+              svg += `<circle cx="${cx}" cy="${cy}" r="11" fill="#18120e" stroke="#fbbf24" stroke-width="3"/>`;
+              svg += `<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="8.5" font-weight="800">${note}</text>`;
+            } else {
+              svg += `<circle cx="${cx}" cy="${cy}" r="12" fill="#0a0806" stroke="#f59e0b" stroke-width="2.5"/>`;
+              svg += `<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" fill="#fef3c7" font-family="Inter, sans-serif" font-size="8.5" font-weight="700">${note}</text>`;
+            }
+          } else if (val === 0) {
+            const x = padLeft + gridW + 14;
+            svg += `<circle cx="${x}" cy="${cy}" r="6" fill="none" stroke="#fbbf24" stroke-width="2"/>`;
+          }
+        }
+      });
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function updateCustomView() {
+      saveState();
+      renderCustomInteractiveGrid();
+
+      const detected = detectCustomChord(state.customStrings);
+      lastDetectedChordName = detected.fillName;
+      document.getElementById('customDetectedChord').textContent = detected.name;
+      document.getElementById('customDetectedDetail').textContent = detected.detail;
+      const btnUse = document.getElementById('btnUseDetectedName');
+      if (btnUse) btnUse.disabled = !detected.fillName;
+
+      const inputVal = (document.getElementById('customChordName').value || '').trim();
+      const name = (inputVal && inputVal !== 'Mi Pisada')
+        ? inputVal
+        : (detected.fillName || inputVal || 'Mi Pisada');
+      document.getElementById('customPreviewSvgWrap').innerHTML = createCustomDiagramSVG(name);
+
+      const sounding = [];
+      const fretParts = [];
+      for (let sIdx = 0; sIdx < 5; sIdx++) {
+        const val = state.customStrings[sIdx];
+        if (typeof val === 'number') {
+          const note = getNoteName(sIdx, val);
+          sounding.push(`${sIdx + 1}ª(${val}): ${note}`);
+          fretParts.push(String(val));
+        } else if (val === 'x') {
+          fretParts.push('x');
+        } else {
+          fretParts.push('-');
+        }
+      }
+
+      document.getElementById('customFretsSummary').textContent = `1ª→5ª: ${fretParts.join(' · ')}`;
+      document.getElementById('customNotesReadout').textContent = sounding.length > 0
+        ? sounding.join('  |  ')
+        : 'Ninguna nota seleccionada';
+    }
+
+    function saveCustomToProgression() {
+      const name = (document.getElementById('customChordName').value || 'Mi Pisada').trim();
+      const frets = [0, 1, 2].map(i => typeof state.customStrings[i] === 'number' ? state.customStrings[i] : 'x');
+      const notes = [0, 1, 2].map(i => typeof state.customStrings[i] === 'number' ? getNoteName(i, state.customStrings[i]) : '—');
+      state.progression.push({
+        id: Date.now() + Math.random(),
+        name,
+        frets,
+        notes,
+        type: 'custom'
+      });
+      renderProgression();
+      showToast(`"${name}" guardado en tu progresión`);
+    }
+
+    function sendCustomToTab() {
+      const name = (document.getElementById('customChordName').value || 'Mi Pisada').trim();
+      let startCol = 0;
+      for (let c = 0; c < state.tabCols; c++) {
+        const empty = [0,1,2,3,4].every(s => !state.tabData[s][c]);
+        if (empty) { startCol = c; break; }
+        startCol = c + 1;
+      }
+      if (startCol >= state.tabCols) addTabColumns(4);
+      state.tabLabels[startCol] = name;
+      for (let sIdx = 0; sIdx < 5; sIdx++) {
+        const val = state.customStrings[sIdx];
+        state.tabData[sIdx][startCol] = typeof val === 'number' ? String(val) : (val === 'x' ? 'x' : '');
+      }
+      switchTab('tabs');
+      showToast(`"${name}" enviado a la tablatura`);
+    }
+
+    // Renderizar cuadrícula del editor de tablaturas (5ª arriba -> 1ª abajo)
+    function renderTabGrid() {
+      saveState();
+      const wrap = document.getElementById('tabGridWrapper');
+      const rowOrder = [4, 3, 2, 1, 0]; // 5ª La arriba -> 1ª Fa abajo
+      let html = `<div class="space-y-1.5">`;
+
+      // Fila de etiquetas de acordes encima de las columnas
+      html += `<div class="flex items-center gap-1.5 mb-2">`;
+      html += `<div class="w-16 shrink-0 text-[10px] uppercase tracking-wider text-stone-500 font-semibold">Acorde</div>`;
+      for (let c = 0; c < state.tabCols; c++) {
+        const lbl = state.tabLabels[c] || '';
+        const isMeasureEnd = (c + 1) % 4 === 0 && c < state.tabCols - 1;
+        html += `<input type="text" maxlength="6" value="${esc(lbl)}" placeholder="·"
+          onchange="state.tabLabels[${c}] = this.value.trim(); saveState()"
+          class="w-10 h-6 text-center text-[10px] font-bold bg-transparent text-amber-400 placeholder-stone-600 border-b border-transparent focus:border-amber-500 outline-none ${isMeasureEnd ? 'mr-3' : ''}" />`;
+      }
+      html += `</div>`;
+
+      // 5 filas de cuerdas
+      rowOrder.forEach((sIdx) => {
+        const s = STRINGS[sIdx];
+        html += `<div class="flex items-center gap-1.5">`;
+        html += `<div class="w-16 shrink-0 font-mono text-xs font-bold ${s.num <= 3 ? 'text-amber-200' : 'text-stone-400'}">${s.short}</div>`;
+        for (let c = 0; c < state.tabCols; c++) {
+          const val = state.tabData[sIdx][c] || '';
+          const isMeasureEnd = (c + 1) % 4 === 0 && c < state.tabCols - 1;
+          html += `
+            <input
+              type="text"
+              maxlength="2"
+              value="${val}"
+              data-sidx="${sIdx}"
+              data-col="${c}"
+              oninput="handleTabInput(this)"
+              onmouseenter="showTabHoverNote(${sIdx}, this.value)"
+              placeholder="-"
+              class="tab-input w-10 h-9 text-center font-mono text-xs font-bold rounded-lg border ${val !== '' ? 'bg-wood-800 border-amber-500/40 text-amber-200' : 'bg-wood-900/70 border-wood-800 text-stone-300'} ${isMeasureEnd ? 'mr-3 relative' : ''}"
+            />
+          `;
+        }
+        html += `</div>`;
+      });
+
+      html += `</div>`;
+      wrap.innerHTML = html;
+    }
+
+    function handleTabInput(el) {
+      const sIdx = parseInt(el.dataset.sidx, 10);
+      const col = parseInt(el.dataset.col, 10);
+      let v = el.value.trim().toLowerCase();
+      if (v === '' || v === 'x') {
+        el.value = v;
+      } else {
+        const n = parseInt(v, 10);
+        if (isNaN(n) || n < 0 || n > MAX_FRET) {
+          el.value = state.tabData[sIdx][col];
+          showToast('Ingresa un traste entre 0 y 19 o "x"', '!');
+          return;
+        }
+        el.value = String(n);
+      }
+      state.tabData[sIdx][col] = el.value;
+      if (el.value !== '') {
+        el.classList.add('bg-wood-800', 'border-amber-500/40', 'text-amber-200');
+        el.classList.remove('bg-wood-900/70', 'border-wood-800', 'text-stone-300');
+      } else {
+        el.classList.remove('bg-wood-800', 'border-amber-500/40', 'text-amber-200');
+        el.classList.add('bg-wood-900/70', 'border-wood-800', 'text-stone-300');
+      }
+      showTabHoverNote(sIdx, el.value);
+      saveState();
+    }
+
+    function showTabHoverNote(sIdx, val) {
+      const info = document.getElementById('tabHoverInfo');
+      const s = STRINGS[sIdx];
+      if (val === '' || val === '-') {
+        info.textContent = `${s.short} — casilla vacía`;
+      } else if (val.toLowerCase() === 'x') {
+        info.textContent = `${s.short} — cuerda muteada (×)`;
+      } else {
+        const fret = parseInt(val, 10);
+        if (!isNaN(fret) && fret >= 0 && fret <= MAX_FRET) {
+          const note = getNoteName(sIdx, fret);
+          info.textContent = `${s.short}, traste ${fret} = ${note}`;
+        }
+      }
+    }
+
+    function addTabColumns(count) {
+      state.tabCols += count;
+      for (let i = 0; i < 5; i++) {
+        for (let c = 0; c < count; c++) state.tabData[i].push('');
+      }
+      for (let c = 0; c < count; c++) state.tabLabels.push('');
+      renderTabGrid();
+      showToast(`Se añadieron ${count} columnas`);
+    }
+
+    function addProgressionChordsToTab() {
+      if (state.progression.length === 0) {
+        showToast('No hay acordes guardados en tu progresión', '!');
+        return;
+      }
+      // Buscar primera columna vacía
+      let startCol = 0;
+      for (let c = 0; c < state.tabCols; c++) {
+        const empty = [0,1,2,3,4].every(s => !state.tabData[s][c]);
+        if (empty) { startCol = c; break; }
+        startCol = c + 1;
+      }
+      const needed = startCol + state.progression.length * 2 - state.tabCols;
+      if (needed > 0) {
+        addTabColumns(Math.ceil(needed / 4) * 4);
+      }
+
+      let col = startCol;
+      state.progression.forEach(chord => {
+        if (col >= state.tabCols) return;
+        state.tabLabels[col] = chord.name;
+        state.tabData[0][col] = String(chord.frets[0]); // 1ª
+        state.tabData[1][col] = String(chord.frets[1]); // 2ª
+        state.tabData[2][col] = String(chord.frets[2]); // 3ª
+        state.tabData[3][col] = chord.frets.length >= 4 ? String(chord.frets[3]) : 'x'; // 4ª
+        state.tabData[4][col] = 'x';                    // 5ª
+        col += 2;
+      });
+      renderTabGrid();
+      showToast('Acordes insertados en la tablatura');
+    }
+
+    function clearTabGrid() {
+      state.tabData = Array.from({ length: 5 }, () => Array(state.tabCols).fill(''));
+      state.tabLabels = Array(state.tabCols).fill('');
+      renderTabGrid();
+      document.getElementById('asciiOutput').value = '';
+      showToast('Tablatura limpiada');
+    }
+
+    function exportTabASCII() {
+      const rowOrder = [4, 3, 2, 1, 0];
+      const names = ['La (5ª) ', 'Re (4ª) ', 'Sol(3ª) ', 'Do (2ª) ', 'Fa (1ª) '];
+      let lines = [];
+
+      // Línea de acordes
+      let chordLine = '        ';
+      for (let c = 0; c < state.tabCols; c++) {
+        const lbl = (state.tabLabels[c] || '').padEnd(3, ' ');
+        chordLine += lbl.slice(0, 3);
+        if ((c + 1) % 4 === 0 && c < state.tabCols - 1) chordLine += ' ';
+      }
+      lines.push(chordLine);
+
+      rowOrder.forEach((sIdx, i) => {
+        let line = names[i] + '|';
+        for (let c = 0; c < state.tabCols; c++) {
+          const val = state.tabData[sIdx][c] || '';
+          if (val === '') line += '---';
+          else if (val.length === 1) line += `-${val}-`;
+          else line += `${val}-`;
+          if ((c + 1) % 4 === 0 && c < state.tabCols - 1) line += '|';
+        }
+        line += '|';
+        lines.push(line);
+      });
+
+      const out = lines.join('\n');
+      document.getElementById('asciiOutput').value = out;
+      showToast('Tablatura ASCII generada');
+    }
+
+    function copyAsciiText() {
+      const ta = document.getElementById('asciiOutput');
+      if (!ta.value.trim()) exportTabASCII();
+      ta.select();
+      document.execCommand('copy');
+      showToast('Tablatura copiada al portapapeles');
+    }
+
+    // =====================================================
+    // AFINADOR (WEB AUDIO API + AUTOCORRELACIÓN)
+    // =====================================================
+    const TUNER_STRINGS = [
+      { label: '5ª La (A2)', note: 'La', freq: 110.00 },
+      { label: '4ª Re (D3)', note: 'Re', freq: 146.83 },
+      { label: '3ª Sol (G3)', note: 'Sol', freq: 196.00 },
+      { label: '2ª Do (C4)', note: 'Do', freq: 261.63 },
+      { label: '1ª Fa (F4)', note: 'Fa', freq: 349.23 }
+    ];
+
+    let tunerAudioCtx = null;
+    let tunerStream = null;
+    let tunerAnalyser = null;
+    let tunerRafId = null;
+    let tunerRunning = false;
+
+    function playReferenceTone(freq, label) {
+      try {
+        if (!tunerAudioCtx) tunerAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (tunerAudioCtx.state === 'suspended') tunerAudioCtx.resume();
+        const osc = tunerAudioCtx.createOscillator();
+        const gain = tunerAudioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, tunerAudioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, tunerAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.35, tunerAudioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, tunerAudioCtx.currentTime + 2.2);
+        osc.connect(gain);
+        gain.connect(tunerAudioCtx.destination);
+        osc.start();
+        osc.stop(tunerAudioCtx.currentTime + 2.25);
+        showToast(`Reproduciendo ${label}`);
+      } catch (err) {
+        showToast('No se pudo reproducir el tono de referencia', '!');
+      }
+    }
+
+    async function toggleTunerMic() {
+      const btn = document.getElementById('tunerMicBtn');
+      if (tunerRunning) {
+        tunerRunning = false;
+        if (tunerRafId) cancelAnimationFrame(tunerRafId);
+        if (tunerStream) tunerStream.getTracks().forEach(t => t.stop());
+        tunerStream = null;
+        btn.textContent = 'Activar Micrófono';
+        document.getElementById('tunerTargetLabel').textContent = 'Micrófono apagado';
+        document.getElementById('tunerNote').textContent = '--';
+        document.getElementById('tunerFreq').textContent = '0.0 Hz';
+        document.getElementById('tunerNeedle').style.left = '50%';
+        document.getElementById('tunerStatusText').textContent = 'Centrado';
+        return;
+      }
+
+      try {
+        if (!tunerAudioCtx) tunerAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (tunerAudioCtx.state === 'suspended') await tunerAudioCtx.resume();
+        tunerStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const src = tunerAudioCtx.createMediaStreamSource(tunerStream);
+        tunerAnalyser = tunerAudioCtx.createAnalyser();
+        tunerAnalyser.fftSize = 2048;
+        src.connect(tunerAnalyser);
+        tunerRunning = true;
+        btn.textContent = 'Detener Micrófono';
+        document.getElementById('tunerTargetLabel').textContent = 'Escuchando... toca una cuerda';
+        updateTunerLoop();
+      } catch (err) {
+        showToast('Permite el acceso al micrófono para usar el afinador', '!');
+      }
+    }
+
+    // Autocorrelación limitada al rango de frecuencias del bajo quinto (60-800 Hz):
+    // mucho menos cálculo que recorrer todos los desfases, e interpola el pico para más precisión.
+    function autoCorrelate(buf, sampleRate) {
+      const size = buf.length;
+      let rms = 0;
+      for (let i = 0; i < size; i++) rms += buf[i] * buf[i];
+      rms = Math.sqrt(rms / size);
+      if (rms < 0.01) return -1;
+
+      const minLag = Math.max(2, Math.floor(sampleRate / 800));
+      const maxLag = Math.min(Math.ceil(sampleRate / 60), (size >> 1) - 1);
+      const c = new Float32Array(maxLag + 2);
+      for (let lag = minLag; lag <= maxLag + 1; lag++) {
+        let sum = 0;
+        const n = size - lag;
+        for (let i = 0; i < n; i++) sum += buf[i] * buf[i + lag];
+        c[lag] = sum;
+      }
+      // bajar de la primera cresta (desfase corto) y luego buscar el máximo real
+      let d = minLag;
+      while (d < maxLag && c[d] > c[d + 1]) d++;
+      let maxval = -Infinity, maxpos = -1;
+      for (let i = d; i <= maxLag; i++) {
+        if (c[i] > maxval) { maxval = c[i]; maxpos = i; }
+      }
+      if (maxpos <= 0) return -1;
+      let T0 = maxpos;
+      if (maxpos > minLag && maxpos < maxLag) {
+        const x1 = c[maxpos - 1], x2 = c[maxpos], x3 = c[maxpos + 1];
+        const a2 = (x1 + x3 - 2 * x2) / 2;
+        const b2 = (x3 - x1) / 2;
+        if (a2 !== 0) T0 = maxpos - b2 / (2 * a2);
+      }
+      return sampleRate / T0;
+    }
+
+    let tunerFrame = 0;
+    function updateTunerLoop() {
+      if (!tunerRunning) return;
+      tunerFrame++;
+      if (tunerFrame % 2 === 0) { tunerRafId = requestAnimationFrame(updateTunerLoop); return; }
+      const buf = new Float32Array(tunerAnalyser.fftSize);
+      tunerAnalyser.getFloatTimeDomainData(buf);
+      const freq = autoCorrelate(buf, tunerAudioCtx.sampleRate);
+
+      if (freq > 60 && freq < 800) {
+        const noteNum = 12 * (Math.log(freq / 440) / Math.log(2)) + 69;
+        const rounded = Math.round(noteNum);
+        const noteName = NOTES_SHORT[((rounded % 12) + 12) % 12];
+        const cents = Math.floor(1200 * Math.log(freq / (440 * Math.pow(2, (rounded - 69) / 12))) / Math.log(2));
+
+        // Cuerda más cercana del bajo quinto
+        let closest = TUNER_STRINGS[0];
+        let minDiff = Math.abs(freq - closest.freq);
+        TUNER_STRINGS.forEach(s => {
+          const diff = Math.abs(freq - s.freq);
+          if (diff < minDiff) { minDiff = diff; closest = s; }
+        });
+
+        document.getElementById('tunerNote').textContent = noteName;
+        document.getElementById('tunerFreq').textContent = `${freq.toFixed(1)} Hz`;
+        document.getElementById('tunerTargetLabel').textContent = `Cuerda más cercana: ${closest.label}`;
+
+        const clamped = Math.max(-50, Math.min(50, cents));
+        const pct = 50 + clamped;
+        const needle = document.getElementById('tunerNeedle');
+        const status = document.getElementById('tunerStatusText');
+        needle.style.left = `${pct}%`;
+
+        if (Math.abs(cents) <= 5) {
+          needle.className = 'absolute top-0 bottom-0 w-3 -ml-1.5 rounded-full bg-emerald-400 shadow transition-all duration-75';
+          status.textContent = '¡Afinado!';
+          status.className = 'font-bold text-emerald-400';
+        } else if (cents < 0) {
+          needle.className = 'absolute top-0 bottom-0 w-3 -ml-1.5 rounded-full bg-amber-400 shadow transition-all duration-75';
+          status.textContent = `Baja (${cents}c) — aprieta`;
+          status.className = 'font-bold text-amber-300';
+        } else {
+          needle.className = 'absolute top-0 bottom-0 w-3 -ml-1.5 rounded-full bg-red-400 shadow transition-all duration-75';
+          status.textContent = `Alta (+${cents}c) — afloja`;
+          status.className = 'font-bold text-red-300';
+        }
+      }
+
+      tunerRafId = requestAnimationFrame(updateTunerLoop);
+    }
+
+    // Inicialización
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initRootSelect();
+      updateChordView();
+      renderProgression();
+      renderTabGrid();
+    });
+
+    // Service worker: permite usar la app sin internet e instalarla como app
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
