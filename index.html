@@ -136,6 +136,7 @@
               <button data-type="7" onclick="setChordType('7')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">7</button>
               <button data-type="7_4" onclick="setChordType('7_4')" title="7 en 4 cuerdas, para cuando el 7 normal no cabe (ej. La7: 8·7·6·7)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">7 Alt</button>
               <button data-type="maj7" onclick="setChordType('maj7')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Maj7</button>
+              <button data-type="m7_4b" onclick="setChordType('m7_4b')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Menor 7 Alt 2</button>
               <button data-type="major4" onclick="setChordType('major4')" title="Pisada con 4ª cuerda (ej. Fa: 4·5·5·3)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Mayor Alt</button>
               <button data-type="movil202" onclick="setChordType('movil202')" title="Pisada 3 cuerdas (ej. Si: 3·1·3)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">2·0·2</button>
             </div>
@@ -563,6 +564,15 @@
         minR: 3,
         desc: '7ª mayor en 1ª, 3ª mayor en 2ª, raíz en 3ª',
         calc: (r) => [r - 1, r - 3, r - 2]
+      },      'm7_4b': {
+        id: 'm7_4b',
+        name: 'Menor 7 Alt 2 (4 cuerdas)',
+        suffix: 'm7',
+        minR: 0,
+        minFret: 1,
+        maxFret: 12,
+        desc: '(r+3, r+3, r+1, r+3) en 1ª·2ª·3ª·4ª · 3ªm, 7ªm, 3ªm y raíz · Trastes 1 al 12',
+        calc: (r) => [r + 3, r + 3, r + 1, r + 3]
       },
       major4: {
         id: 'major4',
@@ -856,8 +866,9 @@
       let lowIsAlt = false;
       let highIsAlt = false;
       const primary = low.valid ? low : (high.valid ? high : null);
-      if (typeId === '7') {
-        const alt = computePosition(r, '7_4');
+            const altId = typeId === '7' ? '7_4' : (typeId === 'm7' ? 'm7_4b' : null);
+      if (altId) {
+        const alt = computePosition(r, altId);
         if (alt.valid) {
           if (!low.valid) { low = alt; lowIsAlt = true; }
           else if (!high.valid) { high = alt; highIsAlt = true; }
