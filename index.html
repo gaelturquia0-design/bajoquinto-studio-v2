@@ -8,7 +8,7 @@
   <meta name="keywords" content="bajo quinto, acordes bajo quinto, pisadas bajo quinto, tablaturas bajo quinto, afinador bajo quinto, regional mexicano, diagramas de acordes" />
   <meta name="author" content="Gael Moreno" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://gaelturquia0-design.github.io/bajoquinto-studio/" />
+  <link rel="canonical" href="https://gaelturquia0-design.github.io/bajoquinto-studio-v2/" />
 
   <meta name="theme-color" content="#0f0b08" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -21,12 +21,12 @@
   <meta property="og:site_name" content="Bajo Quinto Studio" />
   <meta property="og:title" content="Bajo Quinto Studio — Acordes, Tablaturas y Afinador" />
   <meta property="og:description" content="Diagramas de acordes (pisadas), editor de tablaturas y afinador para bajo quinto. Gratis y sin instalar nada." />
-  <meta property="og:url" content="https://gaelturquia0-design.github.io/bajoquinto-studio/" />
-  <meta property="og:image" content="https://gaelturquia0-design.github.io/bajoquinto-studio/icons/icon-512.png" />
+  <meta property="og:url" content="https://gaelturquia0-design.github.io/bajoquinto-studio-v2/" />
+  <meta property="og:image" content="https://gaelturquia0-design.github.io/bajoquinto-studio-v2/icons/icon-512.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Bajo Quinto Studio — Acordes, Tablaturas y Afinador" />
   <meta name="twitter:description" content="Diagramas de acordes (pisadas), editor de tablaturas y afinador para bajo quinto." />
-  <meta name="twitter:image" content="https://gaelturquia0-design.github.io/bajoquinto-studio/icons/icon-512.png" />
+  <meta name="twitter:image" content="https://gaelturquia0-design.github.io/bajoquinto-studio-v2/icons/icon-512.png" />
 
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
@@ -41,7 +41,7 @@
     "@type": "WebApplication",
     "name": "Bajo Quinto Studio",
     "alternateName": "Bajo Quinto Studio by Gael Moreno",
-    "url": "https://gaelturquia0-design.github.io/bajoquinto-studio/",
+    "url": "https://gaelturquia0-design.github.io/bajoquinto-studio-v2/",
     "description": "Diagramas de acordes (pisadas), editor de tablaturas y afinador para bajo quinto de 5 órdenes y 19 trastes.",
     "applicationCategory": "MusicApplication",
     "operatingSystem": "Any",
@@ -197,24 +197,34 @@
         <span>• <strong class="text-stone-200">●</strong> dedo · <strong class="text-stone-200">○</strong> al aire (traste 0) · <strong class="text-stone-200">×</strong> no se toca (4ª y 5ª)</span>
       </div>
 
-      <!-- Progresión Guardada -->
-      <div class="bg-wood-900/90 border border-wood-700/80 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-bold text-amber-100">Mi Progresión Guardada</h2>
-            <p class="text-xs text-stone-400">Arma la secuencia de acordes de tu canción y mándala directo al editor de tablaturas.</p>
+      <!-- Progresiones guardadas -->
+      <div id="progressionSection" class="bg-wood-900/90 border border-wood-700/80 rounded-2xl p-4 sm:p-6 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="max-w-xl">
+            <h2 class="text-base font-bold text-amber-100">Mis Progresiones</h2>
+            <p class="text-xs text-stone-400">
+              Arma la progresión de una canción: ponle nombre y link, y define los tiempos y el rasgueo de cada acorde.
+              <span class="text-stone-500">Rasgueo: ↓ abajo · ↑ arriba · ✕ golpe seco · · silencio (también puedes escribir d / u).</span>
+            </p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="sendProgressionToTab()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-xs font-semibold transition">
               → Pasar a Tablatura
             </button>
+            <button onclick="copyProgressionText()" class="px-3.5 py-2 rounded-xl bg-wood-800 hover:bg-wood-700 border border-wood-600 text-amber-200 text-xs font-semibold transition">
+              Copiar texto
+            </button>
             <button onclick="clearProgression()" class="px-3 py-2 rounded-xl bg-wood-950 hover:bg-red-950/50 border border-wood-700 hover:border-red-500/40 text-stone-400 hover:text-red-300 text-xs font-semibold transition">
-              Limpiar
+              Vaciar acordes
             </button>
           </div>
         </div>
-        <div id="progressionList" class="flex flex-wrap gap-3">
-          <!-- Chips de acordes guardados -->
+
+        <div id="progTabs" class="flex flex-wrap gap-2"></div>
+        <div id="progMeta" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end"></div>
+        <div id="progTimeline"></div>
+        <div id="progressionList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Tarjetas de acordes de la progresión activa -->
         </div>
       </div>
     </section>
@@ -570,7 +580,8 @@
       selectedR: 9,        // Re por defecto (9·6·7)
       chordType: 'major',
       viewMode: 'both',    // 'both' | 'low' | 'high'
-      progression: [],     // Lista de { id, name, frets: [f1,f2,f3], notes: [n1,n2,n3], type }
+      progressions: [],    // [{ id, name, link, beatsPerBar, chords: [{ id, name, frets, notes, type, beats, strum }] }]
+      activeProgId: null,
       tabCols: 16,
       // tabData[stringIndex 0=5ª..4=1ª][col]
       tabData: Array.from({ length: 5 }, () => Array(16).fill('')),
@@ -586,12 +597,91 @@
       return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
+    // =====================================================
+    // PROGRESIONES: varias, con nombre, link, tiempos y rasgueo
+    // =====================================================
+    const STRUM_PRESETS = ['↓ ↓ ↓ ↓', '↓ ↑ ↓ ↑', '↓ ↓↑ ↑↓↑', '↓ ↓↑ ↓ ↓↑', '↓ ✕ ↓ ✕'];
+    const BEATS_PER_BAR_OPTIONS = [2, 3, 4, 6];
+
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+    function clampBeats(v) {
+      const n = Math.round(parseFloat(v) * 2) / 2;
+      return isNaN(n) ? 4 : Math.max(0.5, Math.min(32, n));
+    }
+
+    // d / u -> flechas; espacios limpios
+    function normStrum(str) {
+      return String(str || '').replace(/[dD]/g, '↓').replace(/[uU]/g, '↑').replace(/\s+/g, ' ').trim().slice(0, 60);
+    }
+
+    // Solo links http/https (agrega https:// si falta)
+    function normalizeLink(url) {
+      let u = String(url || '').trim();
+      if (!u) return '';
+      if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u;
+      try {
+        const parsed = new URL(u);
+        return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed.href : '';
+      } catch (e) { return ''; }
+    }
+
+    function makeChord(c) {
+      return {
+        id: uid(),
+        name: String(c.name || 'Acorde').slice(0, 14),
+        frets: c.frets.slice(0, 5),
+        notes: c.notes.slice(0, 5),
+        type: c.type || 'custom',
+        beats: clampBeats(c.beats === undefined ? 4 : c.beats),
+        strum: normStrum(c.strum)
+      };
+    }
+
+    function cleanChord(c) {
+      if (!c || !Array.isArray(c.frets) || !Array.isArray(c.notes)) return null;
+      const frets = c.frets.slice(0, 5).map(v => (Number.isInteger(v) && v >= 0 && v <= MAX_FRET) ? v : 'x');
+      return makeChord({ name: c.name, frets, notes: c.notes.map(n => String(n)), type: String(c.type || 'custom'), beats: c.beats, strum: c.strum });
+    }
+
+    function makeProgression(name) {
+      return { id: uid(), name: name || `Progresión ${state.progressions.length + 1}`, link: '', beatsPerBar: 4, chords: [] };
+    }
+
+    function cleanProgression(p) {
+      if (!p || !Array.isArray(p.chords)) return null;
+      const bpb = BEATS_PER_BAR_OPTIONS.includes(p.beatsPerBar) ? p.beatsPerBar : 4;
+      return {
+        id: (typeof p.id === 'string' && /^[a-z0-9]{3,30}$/i.test(p.id)) ? p.id : uid(),
+        name: String(p.name || 'Sin nombre').slice(0, 60),
+        link: normalizeLink(p.link),
+        beatsPerBar: bpb,
+        chords: p.chords.slice(0, 200).map(cleanChord).filter(Boolean)
+      };
+    }
+
+    function activeProg() {
+      let p = state.progressions.find(x => x.id === state.activeProgId);
+      if (!p) { p = state.progressions[0]; state.activeProgId = p.id; }
+      return p;
+    }
+
+    // state.progression = acordes de la progresión activa (así el resto de la app sigue igual)
+    Object.defineProperty(state, 'progression', {
+      get() { return activeProg().chords; },
+      set(v) { activeProg().chords = v; },
+      enumerable: false
+    });
+    state.progressions.push(makeProgression('Progresión 1'));
+    state.activeProgId = state.progressions[0].id;
+
     // Guardado automático en el navegador (no se pierde al recargar)
     const STORAGE_KEY = 'bajoquinto-studio-v1';
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          progression: state.progression,
+          progressions: state.progressions,
+          activeProgId: state.activeProgId,
           tabCols: state.tabCols,
           tabData: state.tabData,
           tabLabels: state.tabLabels,
@@ -605,10 +695,18 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const d = JSON.parse(raw);
-        if (Array.isArray(d.progression)) {
-          state.progression = d.progression
-            .filter(c => c && Array.isArray(c.frets) && Array.isArray(c.notes))
-            .map(c => ({ id: c.id, name: String(c.name || ''), frets: c.frets, notes: c.notes, type: c.type || 'custom' }));
+        if (Array.isArray(d.progressions) && d.progressions.length) {
+          const progs = d.progressions.slice(0, 50).map(cleanProgression).filter(Boolean);
+          if (progs.length) {
+            state.progressions = progs;
+            state.activeProgId = progs.some(p => p.id === d.activeProgId) ? d.activeProgId : progs[0].id;
+          }
+        } else if (Array.isArray(d.progression) && d.progression.length) {
+          // datos de la versión anterior (una sola progresión)
+          const p = makeProgression('Progresión 1');
+          p.chords = d.progression.map(cleanChord).filter(Boolean);
+          state.progressions = [p];
+          state.activeProgId = p.id;
         }
         const cols = parseInt(d.tabCols, 10);
         if (cols >= 4 && cols <= 400 && Array.isArray(d.tabData) && d.tabData.length === 5 &&
@@ -1036,53 +1134,427 @@
         return;
       }
       const name = `${rootOpt.shortLabel}${def.suffix}`;
-      state.progression.push({
-        id: Date.now() + Math.random(),
+      state.progression.push(makeChord({
         name,
         frets: [...pos.frets],
         notes: [...pos.notes],
         type: state.chordType
-      });
+      }));
       renderProgression();
       showToast(`${name} (${pos.frets.join('·')}) guardado en tu progresión`);
     }
 
-    function removeFromProgression(id) {
-      state.progression = state.progression.filter(c => c.id !== id);
+    // ---- Confirmar acciones que borran (sin alert): hay que pulsar dos veces
+    let pendingConfirm = null, pendingTimer = null;
+    function confirmTwice(key, msg, fn) {
+      if (pendingConfirm === key) { clearTimeout(pendingTimer); pendingConfirm = null; fn(); return; }
+      pendingConfirm = key;
+      showToast(msg, '!');
+      clearTimeout(pendingTimer);
+      pendingTimer = setTimeout(() => { pendingConfirm = null; }, 4000);
+    }
+
+    // ---- Varias progresiones
+    function selectProgression(id) {
+      state.activeProgId = id;
+      renderProgression();
+    }
+
+    function newProgression() {
+      const p = makeProgression();
+      state.progressions.push(p);
+      state.activeProgId = p.id;
+      renderProgression();
+      showToast(`"${p.name}" creada`);
+    }
+
+    function duplicateProgression() {
+      const src = activeProg();
+      const p = makeProgression(`${src.name} (copia)`.slice(0, 60));
+      p.link = src.link;
+      p.beatsPerBar = src.beatsPerBar;
+      p.chords = src.chords.map(c => makeChord(c));
+      state.progressions.push(p);
+      state.activeProgId = p.id;
+      renderProgression();
+      showToast('Progresión duplicada');
+    }
+
+    function deleteProgression() {
+      const p = activeProg();
+      confirmTwice('del:' + p.id, `Pulsa otra vez "Borrar" para eliminar "${p.name}"`, () => {
+        if (state.progressions.length === 1) {
+          state.progressions = [makeProgression('Progresión 1')];
+          state.activeProgId = state.progressions[0].id;
+        } else {
+          const i = state.progressions.findIndex(x => x.id === p.id);
+          state.progressions.splice(i, 1);
+          state.activeProgId = state.progressions[Math.max(0, i - 1)].id;
+        }
+        renderProgression();
+        showToast('Progresión eliminada');
+      });
+    }
+
+    function setProgName(v, final) {
+      const p = activeProg();
+      let name = String(v).slice(0, 60);
+      if (final) {
+        name = name.trim() || 'Sin nombre';
+        document.getElementById('progNameInput').value = name;
+      }
+      p.name = name;
+      const lbl = document.getElementById('progTabLabel-' + p.id);
+      if (lbl) lbl.textContent = name || 'Sin nombre';
+      saveState();
+    }
+
+    function setProgLink(v) {
+      const p = activeProg();
+      const clean = normalizeLink(v);
+      if (String(v).trim() && !clean) showToast('Ese link no es válido (usa http:// o https://)', '!');
+      p.link = clean;
+      document.getElementById('progLinkInput').value = clean;
+      renderProgLinkButton();
+      saveState();
+    }
+
+    function setBeatsPerBar(v) {
+      activeProg().beatsPerBar = BEATS_PER_BAR_OPTIONS.includes(parseInt(v, 10)) ? parseInt(v, 10) : 4;
+      renderProgTimeline();
+      saveState();
+    }
+
+    // ---- Acordes de la progresión activa (no se vuelve a pintar todo al editar, para no perder el foco)
+    function setChordName(i, v) {
+      const c = activeProg().chords[i];
+      if (!c) return;
+      c.name = String(v).trim().slice(0, 14) || 'Acorde';
+      document.getElementById('chordName-' + i).value = c.name;
+      renderProgTimeline();
+      saveState();
+    }
+
+    function setChordBeats(i, v) {
+      const c = activeProg().chords[i];
+      if (!c) return;
+      c.beats = clampBeats(v);
+      document.getElementById('chordBeats-' + i).value = c.beats;
+      renderProgTimeline();
+      saveState();
+    }
+
+    function setChordStrum(i, v) {
+      const c = activeProg().chords[i];
+      if (!c) return;
+      c.strum = normStrum(v);
+      document.getElementById('strum-' + i).value = c.strum;
+      renderProgTimeline();
+      saveState();
+    }
+
+    function strumAdd(i, sym) {
+      const c = activeProg().chords[i];
+      if (!c) return;
+      c.strum = ((c.strum ? c.strum + ' ' : '') + sym).slice(0, 60);
+      document.getElementById('strum-' + i).value = c.strum;
+      renderProgTimeline();
+      saveState();
+    }
+
+    function strumBack(i) {
+      const c = activeProg().chords[i];
+      if (!c) return;
+      c.strum = c.strum.replace(/\s*\S$/, '');
+      document.getElementById('strum-' + i).value = c.strum;
+      renderProgTimeline();
+      saveState();
+    }
+
+    function strumPreset(i, v) {
+      if (!v) return;
+      setChordStrum(i, v);
+    }
+
+    function moveChord(i, delta) {
+      const arr = activeProg().chords;
+      const j = i + delta;
+      if (j < 0 || j >= arr.length) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      renderProgression();
+    }
+
+    function duplicateChord(i) {
+      const arr = activeProg().chords;
+      if (!arr[i]) return;
+      arr.splice(i + 1, 0, makeChord(arr[i]));
+      renderProgression();
+    }
+
+    function removeChord(i) {
+      activeProg().chords.splice(i, 1);
       renderProgression();
     }
 
     function clearProgression() {
-      state.progression = [];
-      renderProgression();
-      showToast('Progresión vaciada');
+      const p = activeProg();
+      if (p.chords.length === 0) { showToast('Esta progresión ya está vacía', '!'); return; }
+      confirmTwice('clear:' + p.id, 'Pulsa otra vez "Vaciar acordes" para quitar todos los acordes', () => {
+        p.chords = [];
+        renderProgression();
+        showToast('Acordes vaciados');
+      });
     }
 
-    function renderProgression() {
-      saveState();
+    // ---- Texto para copiar / compartir
+    function progressionAsText(p) {
+      const lines = [p.name];
+      if (p.link) lines.push(p.link);
+      lines.push('');
+      let total = 0;
+      p.chords.forEach((c, i) => {
+        total += c.beats;
+        lines.push(`${i + 1}. ${c.name}  (${c.frets.join('·')})  ${c.beats} tiempos  ${c.strum || '—'}`);
+      });
+      lines.push('');
+      lines.push(`Total: ${total} tiempos · compás de ${p.beatsPerBar}`);
+      return lines.join('\n');
+    }
+
+    function copyProgressionText() {
+      const p = activeProg();
+      if (p.chords.length === 0) { showToast('Primero agrega acordes a la progresión', '!'); return; }
+      const text = progressionAsText(p);
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Progresión copiada como texto'); }
+        catch (e) { showToast('No se pudo copiar', '!'); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Progresión copiada como texto'), fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    // ---- Dibujo de cada posición (versión compacta del diagrama)
+    function createMiniDiagramSVG(chord) {
+      const W = 250, H = 160, padL = 30, padR = 24, padT = 10, padB = 38;
+      const nums = chord.frets.filter(f => typeof f === 'number');
+      let high = nums.length ? Math.max(...nums) : 4;
+      let low = high - 4;
+      if (nums.length && Math.min(...nums) < low) { low = Math.min(...nums); high = low + 4; }
+      if (low < 0) { low = 0; high = 4; }
+      if (high > MAX_FRET) { high = MAX_FRET; low = MAX_FRET - 4; }
+      const cols = [];
+      for (let f = high; f >= low; f--) cols.push(f);
+
+      const gridW = W - padL - padR, gridH = H - padT - padB;
+      const colW = gridW / 5, rowH = gridH / 4;
+      const stringY = (num) => padT + (5 - num) * rowH;       // 5ª arriba, 1ª abajo
+      const colX = (idx) => padL + idx * colW + colW / 2;      // traste alto a la izquierda
+
+      const desc = chord.frets.map((f, i) => `${i + 1}ª ${f}`).join(', ');
+      let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Posición de ${esc(chord.name)}: ${esc(desc)}" class="w-full h-auto select-none">`;
+      svg += `<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="#18120e" stroke="#3d2e22" stroke-width="1"/>`;
+      svg += `<rect x="${padL}" y="${padT}" width="${gridW}" height="${gridH}" rx="3" fill="#211913" stroke="#564131" stroke-width="1.2"/>`;
+      if (low === 0) {
+        const nutX = padL + 4 * colW;
+        svg += `<line x1="${nutX}" y1="${padT}" x2="${nutX}" y2="${padT + gridH}" stroke="#e7d9c4" stroke-width="3"/>`;
+      }
+      for (let c = 1; c < 5; c++) {
+        const x = padL + c * colW;
+        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + gridH}" stroke="#4a382a" stroke-width="1"/>`;
+      }
+      const labels = ['1ª', '2ª', '3ª', '4ª', '5ª'];
+      for (let num = 1; num <= 5; num++) {
+        const y = stringY(num);
+        svg += `<line x1="${padL}" y1="${y}" x2="${padL + gridW}" y2="${y}" stroke="${num <= 3 ? '#c8a97e' : '#574637'}" stroke-width="${1 + (num - 1) * 0.3}"/>`;
+        svg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" fill="${num <= 3 ? '#f5efe6' : '#78716c'}" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">${labels[num - 1]}</text>`;
+      }
+      cols.forEach((f, idx) => {
+        svg += `<text x="${colX(idx)}" y="${padT + gridH + 27}" text-anchor="middle" fill="${f === 0 ? '#fbbf24' : '#a8a29e'}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">${f}</text>`;
+      });
+      for (let i = 0; i < 5; i++) {
+        const val = i < chord.frets.length ? chord.frets[i] : 'x';
+        const cy = stringY(i + 1);
+        if (val === 'x') {
+          svg += `<text x="${padL + gridW + 12}" y="${cy + 4}" text-anchor="middle" fill="#ef4444" font-family="Inter, sans-serif" font-size="12" font-weight="800">×</text>`;
+          continue;
+        }
+        const idx = cols.indexOf(val);
+        if (idx === -1) continue;
+        const cx = colX(idx);
+        const note = getNoteName(i, val);
+        if (val === 0) {
+          svg += `<circle cx="${cx}" cy="${cy}" r="9" fill="#18120e" stroke="#fbbf24" stroke-width="2.5"/>`;
+          svg += `<text x="${cx}" y="${cy + 2.8}" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="7" font-weight="800">${esc(note)}</text>`;
+        } else {
+          svg += `<circle cx="${cx}" cy="${cy}" r="9.5" fill="#0a0806" stroke="#f59e0b" stroke-width="2"/>`;
+          svg += `<text x="${cx}" y="${cy + 2.8}" text-anchor="middle" fill="#fef3c7" font-family="Inter, sans-serif" font-size="7" font-weight="700">${esc(note)}</text>`;
+        }
+      }
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // ---- Pintado
+    function renderProgTabs() {
+      const el = document.getElementById('progTabs');
+      el.innerHTML = state.progressions.map(p => {
+        const active = p.id === state.activeProgId;
+        return `<button onclick="selectProgression('${p.id}')"
+          class="max-w-[220px] inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${active ? 'bg-amber-500 text-wood-950 border-amber-400 shadow' : 'bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60'}">
+          <span id="progTabLabel-${p.id}" class="truncate">${esc(p.name || 'Sin nombre')}</span>
+          <span class="shrink-0 ${active ? 'text-wood-950/70' : 'text-stone-500'} font-mono">${p.chords.length}</span>
+        </button>`;
+      }).join('') + `<button onclick="newProgression()" class="px-3 py-1.5 rounded-xl border border-dashed border-amber-500/40 text-amber-300 hover:bg-amber-500/10 text-xs font-semibold transition">+ Nueva progresión</button>`;
+    }
+
+    function renderProgLinkButton() {
+      const el = document.getElementById('progLinkBtn');
+      if (!el) return;
+      const p = activeProg();
+      el.innerHTML = p.link
+        ? `<a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold transition">▶ Abrir canción ↗</a>`
+        : `<span class="text-[11px] text-stone-500">Sin link de canción</span>`;
+    }
+
+    function renderProgMeta() {
+      const p = activeProg();
+      const inputCls = 'w-full bg-wood-950 border border-wood-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 rounded-xl px-3 py-2.5 text-sm font-semibold text-amber-50 outline-none transition';
+      const labelCls = 'block text-[10px] font-semibold uppercase tracking-wider text-amber-400/90';
+      document.getElementById('progMeta').innerHTML = `
+        <div class="md:col-span-4 space-y-1.5">
+          <label for="progNameInput" class="${labelCls}">Nombre de la progresión</label>
+          <input id="progNameInput" type="text" maxlength="60" value="${esc(p.name)}" oninput="setProgName(this.value, false)" onchange="setProgName(this.value, true)" class="${inputCls}" />
+        </div>
+        <div class="md:col-span-3 space-y-1.5">
+          <label for="progLinkInput" class="${labelCls}">Link de la canción</label>
+          <input id="progLinkInput" type="text" inputmode="url" placeholder="https://youtube.com/..." value="${esc(p.link)}" onchange="setProgLink(this.value)" class="${inputCls}" />
+        </div>
+        <div class="md:col-span-2 space-y-1.5">
+          <label for="progBpb" class="${labelCls}">Tiempos por compás</label>
+          <select id="progBpb" onchange="setBeatsPerBar(this.value)" class="${inputCls}">
+            ${BEATS_PER_BAR_OPTIONS.map(n => `<option value="${n}" ${n === p.beatsPerBar ? 'selected' : ''}>${n}</option>`).join('')}
+          </select>
+        </div>
+        <div class="md:col-span-3 flex flex-wrap items-center gap-2">
+          <span id="progLinkBtn"></span>
+          <button onclick="duplicateProgression()" class="px-3 py-2 rounded-xl bg-wood-800 hover:bg-wood-700 border border-wood-600 text-amber-200 text-xs font-semibold transition">Duplicar</button>
+          <button onclick="deleteProgression()" class="px-3 py-2 rounded-xl bg-wood-950 hover:bg-red-950/50 border border-wood-700 hover:border-red-500/40 text-stone-400 hover:text-red-300 text-xs font-semibold transition">Borrar</button>
+        </div>`;
+      renderProgLinkButton();
+    }
+
+    function renderProgTimeline() {
+      const el = document.getElementById('progTimeline');
+      const p = activeProg();
+      if (p.chords.length === 0) { el.innerHTML = ''; return; }
+      const bpb = p.beatsPerBar;
+      let acc = 0;
+      const total = p.chords.reduce((sum, c) => sum + c.beats, 0);
+      const bars = Math.round((total / bpb) * 100) / 100;
+      const blocks = p.chords.map(c => {
+        const ratio = acc / bpb;
+        const barStart = Math.abs(ratio - Math.round(ratio)) < 1e-9;
+        acc += c.beats;
+        return `<div style="flex: ${c.beats} 0 ${Math.max(70, c.beats * 56)}px" class="px-2.5 py-2 border-l-2 ${barStart ? 'border-amber-500/70' : 'border-dashed border-wood-600'}">
+          <div class="text-sm font-extrabold text-amber-300 leading-tight truncate">${esc(c.name)}</div>
+          <div class="text-[10px] text-stone-500 font-mono">${c.beats} t</div>
+          <div class="font-mono text-xs text-amber-100 whitespace-nowrap">${esc(c.strum || '—')}</div>
+        </div>`;
+      }).join('');
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-400/90">Línea de tiempo</span>
+          <span class="text-[11px] text-stone-400">${total} tiempos · ${bars} compases de ${bpb}</span>
+        </div>
+        <div class="flex overflow-x-auto bg-wood-950 border border-wood-700 rounded-xl">${blocks}<div class="border-l-2 border-amber-500/70"></div></div>`;
+    }
+
+    function renderChordCards() {
       const list = document.getElementById('progressionList');
-      if (state.progression.length === 0) {
-        list.innerHTML = `<p class="text-xs text-stone-500 italic">Aún no hay acordes guardados. Usa "+ Guardar en progresión" o carga el ejemplo "Me Vale V".</p>`;
+      const chords = activeProg().chords;
+      if (chords.length === 0) {
+        list.innerHTML = `<p class="col-span-full text-xs text-stone-500 italic">Aún no hay acordes en esta progresión. Usa "+ Guardar en progresión" o carga el ejemplo "Me Vale V".</p>`;
         return;
       }
-      list.innerHTML = state.progression.map(c => `
-        <div class="group bg-wood-950 border border-wood-700 hover:border-amber-500/50 rounded-xl px-3.5 py-2.5 flex items-center gap-3 transition">
-          <div>
-            <div class="text-sm font-extrabold text-amber-300 leading-tight">${esc(c.name)}</div>
-            <div class="font-mono text-[11px] text-stone-300">${c.frets.map(esc).join(' · ')} <span class="text-stone-500 font-sans">(${c.notes.map(esc).join(', ')})</span></div>
+      const iconBtn = 'w-7 h-7 shrink-0 rounded-lg border border-wood-700 bg-wood-900 text-stone-400 hover:text-amber-200 hover:border-amber-500/50 text-xs font-bold transition disabled:opacity-30 disabled:cursor-not-allowed';
+      const tinyBtn = 'min-w-[34px] h-8 px-2 rounded-lg border border-wood-600 bg-wood-800 hover:bg-wood-700 text-amber-200 text-sm font-bold transition';
+      list.innerHTML = chords.map((c, i) => `
+        <div class="bg-wood-950 border border-wood-700 hover:border-amber-500/40 rounded-2xl p-3 space-y-3 transition">
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 text-center text-[10px] font-mono text-stone-500">${i + 1}</span>
+            <input id="chordName-${i}" type="text" maxlength="14" value="${esc(c.name)}" onchange="setChordName(${i}, this.value)" aria-label="Nombre del acorde ${i + 1}"
+              class="flex-1 min-w-0 bg-transparent text-base font-extrabold text-amber-300 border-b border-transparent focus:border-amber-500 outline-none" />
+            <button onclick="moveChord(${i}, -1)" ${i === 0 ? 'disabled' : ''} title="Mover a la izquierda" class="${iconBtn}">◀</button>
+            <button onclick="moveChord(${i}, 1)" ${i === chords.length - 1 ? 'disabled' : ''} title="Mover a la derecha" class="${iconBtn}">▶</button>
+            <button onclick="duplicateChord(${i})" title="Duplicar acorde" class="${iconBtn}">⧉</button>
+            <button onclick="removeChord(${i})" title="Quitar acorde" class="${iconBtn} hover:!text-red-400 hover:!border-red-500/40">×</button>
           </div>
-          <button onclick="removeFromProgression(${c.id})" title="Quitar" class="text-stone-500 hover:text-red-400 text-xs font-bold px-1.5 py-0.5 rounded transition">×</button>
+
+          ${createMiniDiagramSVG(c)}
+
+          <div class="font-mono text-[11px] text-stone-300">${c.frets.map(esc).join(' · ')} <span class="text-stone-500 font-sans">(${c.notes.map(esc).join(', ')})</span></div>
+
+          <div class="flex items-end gap-3">
+            <div class="space-y-1">
+              <label for="chordBeats-${i}" class="block text-[10px] font-semibold uppercase tracking-wider text-amber-400/90">Tiempos</label>
+              <input id="chordBeats-${i}" type="number" inputmode="decimal" min="0.5" max="32" step="0.5" value="${c.beats}" onchange="setChordBeats(${i}, this.value)"
+                class="w-20 bg-wood-900 border border-wood-600 focus:border-amber-500 rounded-lg px-2 py-1.5 text-sm font-mono font-bold text-amber-100 outline-none" />
+            </div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <label for="strum-${i}" class="block text-[10px] font-semibold uppercase tracking-wider text-amber-400/90">Rasgueo</label>
+              <input id="strum-${i}" type="text" maxlength="60" value="${esc(c.strum)}" placeholder="↓ ↓↑ ↑↓↑ (o d / u)" onchange="setChordStrum(${i}, this.value)"
+                class="w-full bg-wood-900 border border-wood-600 focus:border-amber-500 rounded-lg px-2.5 py-1.5 text-sm font-mono font-bold text-amber-100 placeholder-stone-600 outline-none" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="strumAdd(${i}, '↓')" title="Abajo" class="${tinyBtn}">↓</button>
+            <button onclick="strumAdd(${i}, '↑')" title="Arriba" class="${tinyBtn}">↑</button>
+            <button onclick="strumAdd(${i}, '✕')" title="Golpe seco (muteado)" class="${tinyBtn}">✕</button>
+            <button onclick="strumAdd(${i}, '·')" title="Silencio" class="${tinyBtn}">·</button>
+            <button onclick="strumBack(${i})" title="Borrar el último" class="${tinyBtn}">⌫</button>
+            <select onchange="strumPreset(${i}, this.value); this.selectedIndex = 0" aria-label="Plantillas de rasgueo"
+              class="h-8 bg-wood-900 border border-wood-600 rounded-lg px-2 text-xs font-semibold text-stone-300 outline-none">
+              <option value="">Plantillas…</option>
+              ${STRUM_PRESETS.map(pr => `<option value="${pr}">${pr}</option>`).join('')}
+            </select>
+          </div>
         </div>
       `).join('');
     }
 
+    function renderProgression() {
+      saveState();
+      renderProgTabs();
+      renderProgMeta();
+      renderProgTimeline();
+      renderChordCards();
+    }
+
     // Cargar ejemplo ya comprobado: "Me Vale V" de Tito Double P
     function loadMeValeV() {
-      state.progression = [
-        { id: 1, name: 'Fa', frets: [12, 9, 10], notes: ['Fa', 'La', 'Fa'], type: 'major' },
-        { id: 2, name: 'Si♭', frets: [5, 2, 3], notes: ['Si♭', 'Re', 'Si♭'], type: 'major' },
-        { id: 3, name: 'Sol m', frets: [14, 10, 12], notes: ['Sol', 'La#', 'Sol'], type: 'minor' },
-        { id: 4, name: 'Re m', frets: [9, 5, 7], notes: ['Re', 'Fa', 'Re'], type: 'minor' }
+      let p = activeProg();
+      if (p.chords.length > 0) {
+        p = makeProgression('Me Vale V — Tito Double P');
+        state.progressions.push(p);
+        state.activeProgId = p.id;
+      } else {
+        p.name = 'Me Vale V — Tito Double P';
+      }
+      p.chords = [
+        makeChord({ name: 'Fa', frets: [12, 9, 10], notes: ['Fa', 'La', 'Fa'], type: 'major' }),
+        makeChord({ name: 'Si♭', frets: [5, 2, 3], notes: ['Si♭', 'Re', 'Si♭'], type: 'major' }),
+        makeChord({ name: 'Sol m', frets: [14, 10, 12], notes: ['Sol', 'La#', 'Sol'], type: 'minor' }),
+        makeChord({ name: 'Re m', frets: [9, 5, 7], notes: ['Re', 'Fa', 'Re'], type: 'minor' })
       ];
       renderProgression();
       showToast('Ejemplo "Me Vale V" cargado (Fa, Si♭, Sol m, Re m)');
@@ -1518,13 +1990,12 @@
       const name = (document.getElementById('customChordName').value || 'Mi Pisada').trim();
       const frets = [0, 1, 2].map(i => typeof state.customStrings[i] === 'number' ? state.customStrings[i] : 'x');
       const notes = [0, 1, 2].map(i => typeof state.customStrings[i] === 'number' ? getNoteName(i, state.customStrings[i]) : '—');
-      state.progression.push({
-        id: Date.now() + Math.random(),
+      state.progression.push(makeChord({
         name,
         frets,
         notes,
         type: 'custom'
-      });
+      }));
       renderProgression();
       showToast(`"${name}" guardado en tu progresión`);
     }

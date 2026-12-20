@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gaelturquia0-design.github.io/bajoquinto-studio/sitemap.xml
+Sitemap: https://gaelturquia0-design.github.io/bajoquinto-studio-v2/sitemap.xml

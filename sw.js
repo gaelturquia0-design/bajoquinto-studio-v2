@@ -1,6 +1,6 @@
 // Service worker de Bajo Quinto Studio: la app funciona sin internet.
 // Al publicar cambios, sube el número de versión para que los celulares se actualicen.
-const CACHE = 'bajoquinto-studio-v1';
+const CACHE = 'bajoquinto-studio-v2';
 const ASSETS = [
   './',
   'index.html',
