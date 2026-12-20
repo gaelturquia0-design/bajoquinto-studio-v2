@@ -134,6 +134,7 @@
               <button data-type="m7_4" onclick="setChordType('m7_4')" title="Menor 7 en 4 cuerdas zona Fa–La (ej. Fa m7: 3·5·3·3)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Menor 7 Alt</button>
               <button data-type="5" onclick="setChordType('5')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">5</button>
               <button data-type="7" onclick="setChordType('7')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">7</button>
+              <button data-type="7_4" onclick="setChordType('7_4')" title="7 en 4 cuerdas, para cuando el 7 normal no cabe (ej. La7: 8·7·6·7)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">7 Alt</button>
               <button data-type="maj7" onclick="setChordType('maj7')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Maj7</button>
               <button data-type="major4" onclick="setChordType('major4')" title="Pisada con 4ª cuerda (ej. Fa: 4·5·5·3)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Mayor Alt</button>
               <button data-type="movil202" onclick="setChordType('movil202')" title="Pisada 3 cuerdas (ej. Si: 3·1·3)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">2·0·2</button>
@@ -543,6 +544,18 @@
         desc: '7ª menor en 1ª, 3ª mayor en 2ª, raíz en 3ª',
         calc: (r) => [r - 2, r - 3, r - 2]
       },
+      '7_4': {
+        id: '7_4',
+        name: '7 Alt (4 cuerdas)',
+        suffix: '7',
+        minR: 0,
+        minFret: 1,
+        maxFret: 12,
+        rangeNoteIdx: [5, 6, 7, 8, 9, 10, 11, 0, 1], // Fa a Do#
+        rangeLabel: 'Fa a Do#',
+        desc: '(r+4, r+3, r+2, r+3) en 1ª·2ª·3ª·4ª · 3ªM, 7ªm, 3ªM y raíz · Trastes 1 al 12 · Se usa cuando el 7 normal no cabe (ej. La7: 8·7·6·7)',
+        calc: (r) => [r + 4, r + 3, r + 2, r + 3]
+      },
       maj7: {
         id: 'maj7',
         name: 'Maj7',
@@ -834,6 +847,25 @@
       return { r, frets, minFret, maxFret, valid, reason, notes, typeId, def };
     }
 
+    // Posiciones baja y alta de un acorde. Para el 7 normal, si una posición no cabe
+    // (trastes 1–12) se rellena ese hueco con la pisada 7 Alt de 4 cuerdas (ej. La7: 8·7·6·7).
+    // "primary" es la posición recomendada: primero las normales, y la Alt solo si no hay otra.
+    function resolvePositions(r, typeId) {
+      let low = computePosition(r, typeId);
+      let high = computePosition(r + 12, typeId);
+      let lowIsAlt = false;
+      let highIsAlt = false;
+      const primary = low.valid ? low : (high.valid ? high : null);
+      if (typeId === '7') {
+        const alt = computePosition(r, '7_4');
+        if (alt.valid) {
+          if (!low.valid) { low = alt; lowIsAlt = true; }
+          else if (!high.valid) { high = alt; highIsAlt = true; }
+        }
+      }
+      return { low, high, lowIsAlt, highIsAlt, primary: primary || (lowIsAlt ? low : (highIsAlt ? high : null)) };
+    }
+
     // Generar SVG 5x5 con orientación exacta:
     // - Fila ABAJO = 1ª cuerda (Fa)
     // - Fila ARRIBA = 5ª cuerda (La)
@@ -1023,7 +1055,7 @@
 
           <div class="bg-wood-950 border border-wood-700/80 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <div>
-              <span class="text-stone-400">Trastes (1ª · 2ª · 3ª):</span>
+              <span class="text-stone-400">Trastes (${pos.frets.length === 4 ? '1ª · 2ª · 3ª · 4ª' : '1ª · 2ª · 3ª'}):</span>
               <span class="font-mono font-bold text-amber-300 ml-1">${fretStr}</span>
             </div>
             <div>
@@ -1042,14 +1074,14 @@
       const def = CHORD_TYPES[state.chordType];
       const chordName = `${rootOpt.shortLabel}${def.suffix}`;
 
-      const lowPos = computePosition(state.selectedR, state.chordType);
-      const highPos = computePosition(state.selectedR + 12, state.chordType);
+      const { low: lowPos, high: highPos, lowIsAlt, highIsAlt, primary: primaryPos } = resolvePositions(state.selectedR, state.chordType);
 
-      // Cuál es la más cómoda (la válida con menor r)
-      const comfortableIsLow = lowPos.valid;
+      // Cuál es la más cómoda: la recomendada (las normales van antes que la 7 Alt)
+      const comfortableIsLow = primaryPos === lowPos;
+      const lowLabel = lowIsAlt ? 'Posición Baja · 7 Alt' : 'Posición Baja';
+      const highLabel = highIsAlt ? 'Posición Alta · 7 Alt' : 'Posición Alta';
 
       // Resumen superior
-      const primaryPos = lowPos.valid ? lowPos : (highPos.valid ? highPos : null);
       const summaryEl = document.getElementById('chordSummaryCard');
       const noteIdx = (STRINGS[0].openMidi + state.selectedR) % 12;
       const outOfRange = Array.isArray(def.rangeNoteIdx) && !def.rangeNoteIdx.includes(noteIdx);
@@ -1087,14 +1119,14 @@
       let html = '';
       if (state.viewMode === 'both') {
         container.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
-        html += renderPositionCard(lowPos, 'Posición Baja', comfortableIsLow, chordName, 'svg-main-low');
-        html += renderPositionCard(highPos, 'Posición Alta', !comfortableIsLow && highPos.valid, chordName, 'svg-main-high');
+        html += renderPositionCard(lowPos, lowLabel, comfortableIsLow, chordName, 'svg-main-low');
+        html += renderPositionCard(highPos, highLabel, primaryPos === highPos, chordName, 'svg-main-high');
       } else if (state.viewMode === 'low') {
         container.className = 'grid grid-cols-1 max-w-xl mx-auto';
-        html += renderPositionCard(lowPos, 'Posición Baja', lowPos.valid, chordName, 'svg-main-low');
+        html += renderPositionCard(lowPos, lowLabel, lowPos.valid && !lowIsAlt, chordName, 'svg-main-low');
       } else {
         container.className = 'grid grid-cols-1 max-w-xl mx-auto';
-        html += renderPositionCard(highPos, 'Posición Alta', highPos.valid, chordName, 'svg-main-high');
+        html += renderPositionCard(highPos, highLabel, highPos.valid && !highIsAlt, chordName, 'svg-main-high');
       }
       container.innerHTML = html;
 
@@ -1126,9 +1158,7 @@
     function saveCurrentToProgression() {
       const rootOpt = ROOT_OPTIONS[state.selectedR];
       const def = CHORD_TYPES[state.chordType];
-      const lowPos = computePosition(state.selectedR, state.chordType);
-      const highPos = computePosition(state.selectedR + 12, state.chordType);
-      const pos = lowPos.valid ? lowPos : (highPos.valid ? highPos : null);
+      const pos = resolvePositions(state.selectedR, state.chordType).primary;
       if (!pos) {
         showToast('Este acorde no tiene una posición válida para guardar', '!');
         return;
