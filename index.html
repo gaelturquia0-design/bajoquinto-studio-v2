@@ -131,12 +131,11 @@
               <button data-type="major" onclick="setChordType('major')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-amber-500 text-wood-950 border-amber-400 shadow">Mayor</button>
               <button data-type="minor" onclick="setChordType('minor')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Menor</button>
               <button data-type="m7" onclick="setChordType('m7')" title="Menor 7 en 3 cuerdas (ej. Do m7: 5·3·5)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Menor 7</button>
-              <button data-type="m7_4" onclick="setChordType('m7_4')" title="Menor 7 en 4 cuerdas zona Fa–La (ej. Fa m7: 3·5·3·3)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Menor 7 Alt</button>
+              <button data-type="m7_4" onclick="setChordType('m7_4')" title="Menor 7 en 4 cuerdas (ej. La m7: 7·7·5·7)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Menor 7 Alt</button>
               <button data-type="5" onclick="setChordType('5')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">5</button>
               <button data-type="7" onclick="setChordType('7')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">7</button>
               <button data-type="7_4" onclick="setChordType('7_4')" title="7 en 4 cuerdas, para cuando el 7 normal no cabe (ej. La7: 8·7·6·7)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">7 Alt</button>
               <button data-type="maj7" onclick="setChordType('maj7')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Maj7</button>
-              <button data-type="m7_4b" onclick="setChordType('m7_4b')" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Menor 7 Alt 2</button>
               <button data-type="major4" onclick="setChordType('major4')" title="Pisada con 4ª cuerda (ej. Fa: 4·5·5·3)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">Mayor Alt</button>
               <button data-type="movil202" onclick="setChordType('movil202')" title="Pisada 3 cuerdas (ej. Si: 3·1·3)" class="chord-type-btn py-2 px-1.5 rounded-xl text-xs font-bold border transition bg-wood-950 text-stone-300 border-wood-700 hover:border-amber-500/60">2·0·2</button>
             </div>
@@ -526,8 +525,8 @@
         maxFret: 12,
         rangeNoteIdx: [5, 6, 7, 8, 9], // Fa, Fa#, Sol, Sol#, La
         rangeLabel: 'Fa a La',
-        desc: '(r+3, r+5, r+3, r+3) en 1ª·2ª·3ª·4ª · 3ªm, 5ª, 7ªm y raíz · Trastes 1 al 12',
-        calc: (r) => [r + 3, r + 5, r + 3, r + 3]
+        desc: '(r+3, r+3, r+1, r+3) en 1ª·2ª·3ª·4ª · 3ªm, 7ªm, 3ªm y raíz · Trastes 1 al 12',
+        calc: (r) => [r + 3, r + 3, r + 1, r + 3]
       },
       '5': {
         id: '5',
@@ -564,15 +563,6 @@
         minR: 3,
         desc: '7ª mayor en 1ª, 3ª mayor en 2ª, raíz en 3ª',
         calc: (r) => [r - 1, r - 3, r - 2]
-      },      'm7_4b': {
-        id: 'm7_4b',
-        name: 'Menor 7 Alt 2 (4 cuerdas)',
-        suffix: 'm7',
-        minR: 0,
-        minFret: 1,
-        maxFret: 12,
-        desc: '(r+3, r+3, r+1, r+3) en 1ª·2ª·3ª·4ª · 3ªm, 7ªm, 3ªm y raíz · Trastes 1 al 12',
-        calc: (r) => [r + 3, r + 3, r + 1, r + 3]
       },
       major4: {
         id: 'major4',
@@ -866,7 +856,7 @@
       let lowIsAlt = false;
       let highIsAlt = false;
       const primary = low.valid ? low : (high.valid ? high : null);
-            const altId = typeId === '7' ? '7_4' : (typeId === 'm7' ? 'm7_4b' : null);
+      const altId = typeId === '7' ? '7_4' : (typeId === 'm7' ? 'm7_4' : null);
       if (altId) {
         const alt = computePosition(r, altId);
         if (alt.valid) {
@@ -1089,8 +1079,8 @@
 
       // Cuál es la más cómoda: la recomendada (las normales van antes que la 7 Alt)
       const comfortableIsLow = primaryPos === lowPos;
-      const lowLabel = lowIsAlt ? 'Posición Baja · 7 Alt' : 'Posición Baja';
-      const highLabel = highIsAlt ? 'Posición Alta · 7 Alt' : 'Posición Alta';
+      const lowLabel = lowIsAlt ? 'Posición Baja · Alt' : 'Posición Baja';
+      const highLabel = highIsAlt ? 'Posición Alta · Alt' : 'Posición Alta';
 
       // Resumen superior
       const summaryEl = document.getElementById('chordSummaryCard');
